@@ -10,16 +10,19 @@ import Breadcrumb from '../../components/Breadcrumb/Breadcrumb'
 import PIALoader from '../../components/PIALoader/PIALoader'
 import ScrollToTop from '../../components/ScrollToTop/ScrollToTop'
 import {
-  serviceTree,
-  serviceData,
-  getServiceBySlug,
-  allServicesList,
-} from '../../data/servicesData'
+  useServices,
+  getServiceBySlugFromBundle,
+} from '../../context/ServicesContext'
 
 export default function ServiceDetail({ slugProp, initialProjects = [] }) {
+  const servicesBundle = useServices()
+  const { serviceTree, serviceData, allServicesList } = servicesBundle
   const params = useParams()
   const rawSlug = slugProp || params?.slug
-  const service = getServiceBySlug(rawSlug) || serviceData['residential-interior']
+  const service =
+    getServiceBySlugFromBundle(servicesBundle, rawSlug) ||
+    serviceData['residential-interior'] ||
+    allServicesList[0]
   const activeSlug = service.slug
 
   const parentService = service.parentSlug ? serviceData[service.parentSlug] : null

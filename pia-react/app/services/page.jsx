@@ -1,5 +1,8 @@
 import Services from '../../src/views/Services/Services'
-import { SITE_URL, allServicesList } from '../../src/data/servicesData'
+import { SITE_URL } from '../../src/data/servicesData'
+import { getPIAServices } from '../../src/lib/payload'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title:
@@ -32,7 +35,9 @@ export const metadata = {
   },
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { allServicesList } = await getPIAServices()
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',

@@ -1,3 +1,11 @@
+import {
+  serviceTree as staticServiceTree,
+  serviceData as staticServiceData,
+  allServicesList as staticAllServicesList,
+  serviceFormOptions as staticServiceFormOptions,
+  legacySlugMap as staticLegacySlugMap,
+} from '../data/servicesData'
+
 /**
  * Payload CMS REST API client — runs SERVER-SIDE ONLY.
  *
@@ -247,6 +255,238 @@ export async function submitPIALead(leadData) {
   } catch (err) {
     console.error('Error submitting lead to Payload CMS:', err)
     return { success: false, error: err.message }
+  }
+}
+
+/**
+ * Extract array of paragraph strings from a Lexical rich text object
+ */
+function extractParagraphsFromLexical(lexicalObj) {
+  if (!lexicalObj) return []
+  if (typeof lexicalObj === 'string') {
+    return lexicalObj
+      .split(/\n\n+/)
+      .map((p) => p.trim())
+      .filter(Boolean)
+  }
+  if (lexicalObj.root && Array.isArray(lexicalObj.root.children)) {
+    return lexicalObj.root.children
+      .map((node) => {
+        if (node.children && Array.isArray(node.children)) {
+          return node.children.map((child) => child.text || '').join('').trim()
+        }
+        return ''
+      })
+      .filter(Boolean)
+  }
+  return []
+}
+
+/**
+ * Format raw Payload CMS `pia-services` document to the UI format expected by pia-react
+ */
+export function formatService(doc) {
+  if (!doc || !doc.slug) return null
+
+  const paragraphs = extractParagraphsFromLexical(doc.description)
+  const description1 = paragraphs[0] || doc.shortDescription || ''
+  const description2 = paragraphs.slice(1).join('\n\n') || ''
+
+  const parentSlug =
+    doc.parent && typeof doc.parent === 'object'
+      ? doc.parent.slug || null
+      : null
+
+  const cardImg = getMediaUrl(doc.cardImage) || doc.cardImageFallback || ''
+  const mainImg = getMediaUrl(doc.mainImage) || doc.mainImageFallback || cardImg
+  const ogImage = getMediaUrl(doc.seo?.ogImage) || mainImg
+
+  return {
+    id: doc.id,
+    slug: doc.slug,
+    title: doc.title || doc.slug,
+    heroTitle: doc.heroTitle || doc.title || doc.slug,
+    h2Title: doc.h2Title || '',
+    subtitle: doc.subtitle || '',
+    category: doc.category || '',
+    parentSlug,
+    icon: doc.iconClass || '',
+    iconUrl: getMediaUrl(doc.icon) || null,
+    cardImg,
+    mainImg,
+    formOptionLabel: doc.formOptionLabel || '',
+    legacySlugs: Array.isArray(doc.legacySlugs)
+      ? doc.legacySlugs.map((item) => item?.slug).filter(Boolean)
+      : [],
+    specs: {
+      timeline: doc.specs?.timeline || '',
+      designRate: doc.specs?.designRate || '',
+      rebate: doc.specs?.rebate || '',
+      scope: doc.specs?.scope || '',
+    },
+    shortText: doc.shortDescription || '',
+    description1,
+    description2,
+    highlights: Array.isArray(doc.features)
+      ? doc.features.map((f) => (typeof f === 'string' ? f : f?.feature)).filter(Boolean)
+      : [],
+    advantages: Array.isArray(doc.advantages)
+      ? doc.advantages
+          .filter((a) => a && a.title)
+          .map((a) => ({
+            icon: a.iconClass || '',
+            title: a.title,
+            text: a.text || '',
+          }))
+      : [],
+    processSteps: Array.isArray(doc.processSteps)
+      ? doc.processSteps
+          .filter((step) => step && step.title)
+          .map((step) => ({
+            title: step.title,
+            duration: step.duration || '',
+            desc: step.desc || '',
+          }))
+      : [],
+    faqs: Array.isArray(doc.faqs)
+      ? doc.faqs
+          .filter((f) => f && f.question)
+          .map((f) => ({
+            q: f.question,
+            a: f.answer || '',
+          }))
+      : [],
+    seo: {
+      metaTitle: doc.seo?.metaTitle || '',
+      metaDescription: doc.seo?.metaDescription || '',
+      ogImage,
+      keywords: Array.isArray(doc.seo?.keywords)
+        ? doc.seo.keywords.map((k) => (typeof k === 'string' ? k : k?.keyword)).filter(Boolean)
+        : [],
+      serviceType: doc.seo?.serviceType || doc.title || '',
+    },
+    order: typeof doc.order === 'number' && Number.isFinite(doc.order) ? doc.order : 999,
+    updatedAt: doc.updatedAt || null,
+  }
+}
+
+/**
+ * Build the complete services bundle (tree, map, list, form options, legacy map)
+ * from an ordered list of formatted service objects.
+ */
+export function buildServicesBundle(servicesList) {
+  const sorted = [...servicesList].sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
+
+  const serviceData = {}
+  const legacySlugMap = {}
+  const childrenByParent = {}
+
+  for (const svc of sorted) {
+    serviceData[svc.slug] = svc
+    if (Array.isArray(svc.legacySlugs)) {
+      for (const oldSlug of svc.legacySlugs) {
+        legacySlugMap[oldSlug] = svc.slug
+      }
+    }
+    if (svc.parentSlug) {
+      if (!childrenByParent[svc.parentSlug]) childrenByParent[svc.parentSlug] = []
+      childrenByParent[svc.parentSlug].push({
+        slug: svc.slug,
+        label: svc.title,
+        to: `/services/${svc.slug}`,
+      })
+    }
+  }
+
+  const serviceTree = sorted
+    .filter((svc) => !svc.parentSlug)
+    .map((svc) => {
+      const kids = childrenByParent[svc.slug]
+      return {
+        slug: svc.slug,
+        label: svc.title,
+        to: `/services/${svc.slug}`,
+        children: kids && kids.length > 0 ? kids : null,
+      }
+    })
+
+  // Ordered flat list matching tree traversal (parent followed by its children)
+  const allServicesList = serviceTree.flatMap((branch) => {
+    const parentItem = serviceData[branch.slug]
+    const childItems = (branch.children || [])
+      .map((child) => serviceData[child.slug])
+      .filter(Boolean)
+    return parentItem ? [parentItem, ...childItems] : childItems
+  })
+
+  // Deduplicated consultation dropdown options preserving order
+  const seenOptions = new Set()
+  const serviceFormOptions = []
+  for (const svc of allServicesList) {
+    if (svc.formOptionLabel && !seenOptions.has(svc.formOptionLabel)) {
+      seenOptions.add(svc.formOptionLabel)
+      serviceFormOptions.push(svc.formOptionLabel)
+    }
+  }
+
+  return {
+    serviceTree,
+    serviceData,
+    allServicesList,
+    serviceFormOptions:
+      serviceFormOptions.length > 0 ? serviceFormOptions : staticServiceFormOptions,
+    legacySlugMap:
+      Object.keys(legacySlugMap).length > 0 ? legacySlugMap : staticLegacySlugMap,
+  }
+}
+
+export function getStaticServicesBundle() {
+  return {
+    serviceTree: staticServiceTree,
+    serviceData: staticServiceData,
+    allServicesList: staticAllServicesList,
+    serviceFormOptions: staticServiceFormOptions,
+    legacySlugMap: staticLegacySlugMap,
+  }
+}
+
+/**
+ * Resolve a service from a bundle by canonical or legacy slug
+ */
+export function resolveServiceBySlug(bundle, slug) {
+  if (!slug || !bundle?.serviceData) return null
+  if (bundle.serviceData[slug]) return bundle.serviceData[slug]
+  const mapped = bundle.legacySlugMap?.[slug]
+  if (mapped && bundle.serviceData[mapped]) return bundle.serviceData[mapped]
+  return null
+}
+
+/**
+ * Fetch all services from `pia-services` in Payload CMS,
+ * falling back cleanly to static `servicesData.js` if CMS is unavailable or empty.
+ */
+export async function getPIAServices() {
+  const data = await fetchPayload('pia-services?depth=2&limit=100&sort=order')
+  if (!data?.docs || data.docs.length === 0) {
+    return getStaticServicesBundle()
+  }
+
+  const formatted = data.docs.map(formatService).filter(Boolean)
+  if (formatted.length === 0) {
+    return getStaticServicesBundle()
+  }
+
+  return buildServicesBundle(formatted)
+}
+
+/**
+ * Fetch a single service by canonical or legacy slug from Payload CMS (with fallback)
+ */
+export async function getPIAServiceBySlug(slug) {
+  const bundle = await getPIAServices()
+  return {
+    bundle,
+    service: resolveServiceBySlug(bundle, slug),
   }
 }
 

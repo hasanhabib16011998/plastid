@@ -7,7 +7,7 @@ import Footer from '../../components/Footer/Footer'
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb'
 import PIALoader from '../../components/PIALoader/PIALoader'
 import ScrollToTop from '../../components/ScrollToTop/ScrollToTop'
-import { serviceTree, serviceData, allServicesList } from '../../data/servicesData'
+import { useServices } from '../../context/ServicesContext'
 
 const commercialPillars = [
   {
@@ -37,6 +37,8 @@ const commercialPillars = [
 ]
 
 export default function Services() {
+  const { serviceTree, serviceData, allServicesList } = useServices()
+
   return (
     <div className="min-h-screen flex flex-col bg-alabaster">
       <PIALoader />

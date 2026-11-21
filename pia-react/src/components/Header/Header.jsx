@@ -4,44 +4,45 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, ChevronRight, Menu, X, Phone, Mail } from 'lucide-react'
-import { serviceTree } from '../../data/servicesData'
-
-const navItems = [
-  {
-    label: 'Home',
-    to: '/',
-    dropdown: null,
-  },
-  {
-    label: 'About Us',
-    to: '/about',
-    dropdown: [
-      { label: 'About Company', to: '/about' },
-      { label: 'Testimonials', to: '/testimonials' },
-      { label: "FAQ's", to: '/faq' },
-    ],
-  },
-  {
-    label: 'Services',
-    to: '/services',
-    dropdown: [
-      { label: 'View All Services', to: '/services' },
-      ...serviceTree,
-    ],
-  },
-  {
-    label: 'Projects',
-    to: '/projects',
-    dropdown: [{ label: 'All Projects', to: '/projects' }],
-  },
-  {
-    label: 'Contact',
-    to: '/contact',
-    dropdown: null,
-  },
-]
+import { useServices } from '../../context/ServicesContext'
 
 export default function Header() {
+  const { serviceTree } = useServices()
+  const navItems = [
+    {
+      label: 'Home',
+      to: '/',
+      dropdown: null,
+    },
+    {
+      label: 'About Us',
+      to: '/about',
+      dropdown: [
+        { label: 'About Company', to: '/about' },
+        { label: 'Testimonials', to: '/testimonials' },
+        { label: "FAQ's", to: '/faq' },
+      ],
+    },
+    {
+      label: 'Services',
+      to: '/services',
+      dropdown: [
+        { label: 'View All Services', to: '/services' },
+        ...serviceTree,
+      ],
+    },
+    {
+      label: 'Projects',
+      to: '/projects',
+      dropdown: [{ label: 'All Projects', to: '/projects' }],
+    },
+    {
+      label: 'Contact',
+      to: '/contact',
+      dropdown: null,
+    },
+  ]
+
   const pathname = usePathname()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [openDropdowns, setOpenDropdowns] = useState({})

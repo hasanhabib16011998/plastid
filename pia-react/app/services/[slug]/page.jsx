@@ -1,15 +1,23 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import ServiceDetail from '../../../src/views/ServiceDetail/ServiceDetail'
+import { SITE_URL } from '../../../src/data/servicesData'
 import {
-  SITE_URL,
-  serviceData,
-  allServicesList,
-  getServiceBySlug,
-} from '../../../src/data/servicesData'
-import { getPIAProjects } from '../../../src/lib/payload'
+  getPIAProjects,
+  getPIAServices,
+  getPIAServiceBySlug,
+} from '../../../src/lib/payload'
 
-// Pre-render all 15 dedicated service pages at build time for fast SEO indexing
+export const dynamic = 'force-dynamic'
+
+function toAbsoluteUrl(url) {
+  if (!url) return `${SITE_URL}/images/services/service-single/single-service-1.jpg`
+  if (url.startsWith('http://') || url.startsWith('https://')) return url
+  return `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`
+}
+
+// Pre-render all service pages when CMS/fallback is available
 export async function generateStaticParams() {
+  const { allServicesList } = await getPIAServices()
   return allServicesList.map((service) => ({
     slug: service.slug,
   }))
@@ -18,7 +26,7 @@ export async function generateStaticParams() {
 // Dynamic per-service SEO Metadata (Title, Meta Description, Keywords, Canonical, OpenGraph, Twitter)
 export async function generateMetadata({ params }) {
   const { slug } = await params
-  const service = getServiceBySlug(slug)
+  const { service } = await getPIAServiceBySlug(slug)
 
   if (!service) {
     return {
@@ -33,9 +41,7 @@ export async function generateMetadata({ params }) {
     `${service.heroTitle} | Plastid Interior & Architecture`
   const metaDescription =
     service.seo?.metaDescription || service.shortText || service.description1
-  const ogImage = service.mainImg
-    ? `${SITE_URL}${service.mainImg}`
-    : `${SITE_URL}/images/services/service-single/single-service-1.jpg`
+  const ogImage = toAbsoluteUrl(service.seo?.ogImage || service.mainImg)
 
   return {
     title: metaTitle,
@@ -79,7 +85,10 @@ export async function generateMetadata({ params }) {
 
 export default async function ServiceDetailPage({ params }) {
   const { slug } = await params
-  const service = getServiceBySlug(slug)
+  const [{ bundle, service }, projects] = await Promise.all([
+    getPIAServiceBySlug(slug),
+    getPIAProjects(),
+  ])
 
   if (!service) {
     notFound()
@@ -90,10 +99,8 @@ export default async function ServiceDetailPage({ params }) {
     permanentRedirect(`/services/${service.slug}`)
   }
 
-  const projects = await getPIAProjects()
-
   const parentService = service.parentSlug
-    ? serviceData[service.parentSlug]
+    ? bundle.serviceData[service.parentSlug]
     : null
   const canonicalUrl = `${SITE_URL}/services/${service.slug}`
 
@@ -108,7 +115,7 @@ export default async function ServiceDetailPage({ params }) {
         serviceType: service.seo?.serviceType || service.title,
         description: service.seo?.metaDescription || service.description1,
         url: canonicalUrl,
-        image: `${SITE_URL}${service.mainImg}`,
+        image: toAbsoluteUrl(service.mainImg),
         provider: {
           '@type': 'HomeAndConstructionBusiness',
           name: 'Plastid Interior & Architecture',

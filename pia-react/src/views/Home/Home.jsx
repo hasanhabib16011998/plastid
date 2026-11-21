@@ -10,7 +10,7 @@ import ScrollToTop from '../../components/ScrollToTop/ScrollToTop'
 import ApartmentStory from '../../components/ApartmentStory/ApartmentStory'
 import PIADropdown from '../../components/PIADropdown/PIADropdown'
 import { submitPIALead } from '../../lib/payload'
-import { serviceFormOptions } from '../../data/servicesData'
+import { useServices } from '../../context/ServicesContext'
 import { ChevronRight } from 'lucide-react'
 
 // ─── Hero Slider Data ─────────────────────────────────────
@@ -1062,6 +1062,7 @@ const sectorMetrics = [
 
 // ─── Appointment Form ───────────────────────────────────────
 function AppointmentForm() {
+  const { serviceFormOptions } = useServices()
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)

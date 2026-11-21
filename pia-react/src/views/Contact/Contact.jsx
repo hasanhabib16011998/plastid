@@ -9,7 +9,10 @@ import PIALoader from '../../components/PIALoader/PIALoader'
 import ScrollToTop from '../../components/ScrollToTop/ScrollToTop'
 import PIADropdown from '../../components/PIADropdown/PIADropdown'
 import { submitPIALead } from '../../lib/payload'
-import { serviceFormOptions, resolveServiceFormOption } from '../../data/servicesData'
+import {
+  useServices,
+  resolveServiceFormOptionFromBundle,
+} from '../../context/ServicesContext'
 
 const contactInfo = [
   {
@@ -33,6 +36,8 @@ const inputClasses =
   'w-full px-4 py-3.5 rounded bg-alabaster border border-black/15 text-obsidian text-sm font-sans placeholder:text-black/45 focus:bg-white focus:border-brass focus:ring-2 focus:ring-brass/20 outline-none transition-all disabled:opacity-60'
 
 export default function Contact() {
+  const servicesBundle = useServices()
+  const { serviceFormOptions } = servicesBundle
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '', service: '' })
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -43,13 +48,13 @@ export default function Contact() {
       const params = new URLSearchParams(window.location.search)
       const serviceParam = params.get('service')
       if (serviceParam) {
-        const matchedOption = resolveServiceFormOption(serviceParam)
+        const matchedOption = resolveServiceFormOptionFromBundle(servicesBundle, serviceParam)
         if (matchedOption) {
           setFormData((prev) => ({ ...prev, service: matchedOption }))
         }
       }
     }
-  }, [])
+  }, [servicesBundle])
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value })
 

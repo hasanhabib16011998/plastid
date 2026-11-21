@@ -1,5 +1,5 @@
-import { SITE_URL, allServicesList } from '../src/data/servicesData'
-import { getPIAProjects } from '../src/lib/payload'
+import { SITE_URL } from '../src/data/servicesData'
+import { getPIAProjects, getPIAServices } from '../src/lib/payload'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,9 +16,10 @@ export default async function sitemap() {
     { url: `${SITE_URL}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
   ]
 
+  const { allServicesList } = await getPIAServices()
   const serviceRoutes = allServicesList.map((service) => ({
     url: `${SITE_URL}/services/${service.slug}`,
-    lastModified: now,
+    lastModified: service.updatedAt ? new Date(service.updatedAt) : now,
     changeFrequency: 'weekly',
     priority: service.parentSlug ? 0.8 : 0.85,
   }))

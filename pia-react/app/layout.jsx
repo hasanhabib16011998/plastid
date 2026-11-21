@@ -3,6 +3,8 @@ import './globals.css'
 import '../src/assets/css/icomoon.css'
 import '../src/assets/css/font-awesome.min.css'
 import { SITE_URL } from '../src/data/servicesData'
+import { getPIAServices } from '../src/lib/payload'
+import { ServicesProvider } from '../src/context/ServicesContext'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -113,7 +115,9 @@ const organizationJsonLd = {
   ],
 }
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const servicesBundle = await getPIAServices()
+
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <body className="font-sans bg-alabaster text-ink antialiased">
@@ -121,7 +125,7 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        {children}
+        <ServicesProvider value={servicesBundle}>{children}</ServicesProvider>
       </body>
     </html>
   )
