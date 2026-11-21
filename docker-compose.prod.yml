@@ -39,6 +39,9 @@ services:
       interval: 30s
       timeout: 20s
       retries: 3
+    networks:
+      - default
+      - web-network
 
   # ── MinIO bucket setup ──────────────────────────────────────────────────────
   minio-setup:
