@@ -2,6 +2,7 @@
 
 import { Download } from 'lucide-react'
 import Link from 'next/link'
+import BrandLogo from '../BrandLogo/BrandLogo'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -14,12 +15,12 @@ export default function Footer() {
             {/* Contact Info Column */}
             <div>
               <div className="mb-7">
-                <Link href="/">
-                  <img
-                    src="/images/resources/logo.png"
-                    alt="PIA Logo"
-                    className="w-auto h-20 max-w-full object-contain"
-                  />
+                <Link
+                  href="/"
+                  className="inline-block no-underline group"
+                  aria-label="Plastid Interior & Architecture"
+                >
+                  <BrandLogo variant="stacked" />
                 </Link>
               </div>
               <ul className="space-y-5 list-none p-0 m-0">

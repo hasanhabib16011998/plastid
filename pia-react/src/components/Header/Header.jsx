@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, ChevronRight, Menu, X, Phone, Mail } from 'lucide-react'
 import { useServices } from '../../context/ServicesContext'
+import BrandLogo from '../BrandLogo/BrandLogo'
 
 export default function Header() {
   const { serviceTree } = useServices()
@@ -90,23 +91,10 @@ export default function Header() {
           {/* Logo & Company Name */}
           <Link
             href="/"
-            className="inline-flex items-center gap-3 no-underline group shrink-0"
-            aria-label="Plastid Interior and Architecture"
+            className="inline-flex items-center no-underline group shrink-0"
+            aria-label="Plastid Interior & Architecture"
           >
-            <img
-              src="/images/resources/logo.png"
-              className="h-11 sm:h-12 w-auto object-contain block"
-              alt="Plastid Interior and Architecture logo"
-            />
-            <span className="w-px h-8 bg-brass/45 block" aria-hidden="true" />
-            <span className="flex flex-col leading-tight">
-              <span className="font-serif text-xl sm:text-2xl font-semibold tracking-[0.06em] text-alabaster group-hover:text-brass transition-colors">
-                Plastid
-              </span>
-              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-brass/90 font-medium">
-                Interior and Architecture
-              </span>
-            </span>
+            <BrandLogo variant="horizontal" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -228,21 +216,10 @@ export default function Header() {
             <Link
               href="/"
               onClick={closeDrawer}
-              className="inline-flex items-center gap-2.5 no-underline"
-              aria-label="Plastid Interior and Architecture"
+              className="inline-flex items-center no-underline group"
+              aria-label="Plastid Interior & Architecture"
             >
-              <img
-                src="/images/resources/logo.png"
-                className="h-9 w-auto object-contain block"
-                alt="Plastid Interior and Architecture logo"
-              />
-              <span className="w-px h-6 bg-brass/45 block" aria-hidden="true" />
-              <span className="flex flex-col leading-tight">
-                <span className="font-serif text-lg font-semibold text-alabaster">Plastid</span>
-                <span className="text-[8.5px] uppercase tracking-[0.14em] text-brass">
-                  Interior &amp; Architecture
-                </span>
-              </span>
+              <BrandLogo variant="compact" />
             </Link>
             <button
               type="button"
