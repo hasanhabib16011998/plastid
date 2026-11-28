@@ -1,0 +1,19 @@
+# Hasan — Senior DevOps Engineer, System Architect & Full-Stack Growth Developer
+
+> Bridging Core Systems Engineering and Revenue Growth. 4+ years of production experience across Linux cloud infrastructure, scalable Next.js & PayloadCMS ecosystems, and 100% server-side analytics. Based in Dhaka, Bangladesh — working globally.
+
+## Core Capabilities
+- **Cloud & DevOps Hardening**: Linux administration, AWS, DigitalOcean, Docker, Kubernetes, CI/CD, Nginx, automated S3/R2/MinIO backups, Prometheus & Grafana telemetry with Telegram/Discord crash alerts.
+- **Full-Stack & System Design**: Next.js (App Router), React, TypeScript, PayloadCMS, Strapi, multi-tenant architectures, NestJS, Python/Django, PostgreSQL, Redis, MQTT IoT brokers, bKash & SSLCommerz payment webhooks.
+- **Technical Growth & Web Analytics**: Server-Side GTM, Meta Conversions API (CAPI) with event_id deduplication, GA4 conversion funnels, Google Search Console, Technical SEO, and AI-SEO (sitemap.ts, robots.ts, llms.txt).
+
+## Selected Production Case Studies
+1. **Multi-Tenant Commercial Web Ecosystem**: 4 live Next.js brands powered by 1 centralized PayloadCMS + PostgreSQL backend on a memory-isolated 4GB Linux VPS (<3.2GB RAM, 70% cloud cost reduction, 95+ PageSpeed).
+2. **Enterprise IoT Telemetry & E-Commerce Infrastructure**: 4 years of MQTT hardware telemetry, Grafana/Prometheus monitoring, custom inventory dashboards, and idempotent bKash/SSLCommerz payment webhooks.
+3. **Next.js Server-Side Attribution & AI-SEO Engine**: Server-Side GTM + Meta CAPI deduplication recovering 15-25% lost purchase attribution, plus dynamic sitemaps and llms.txt indexing.
+
+## Services
+- Next.js Growth & AI-SEO Engineering (48-Hour Sprint)
+- Full-Stack & Headless CMS Web Development
+- "Vibe-Code" to Production & System Architecture Upgrade
+- Managed Cloud, DevOps & Telemetry Retainers
