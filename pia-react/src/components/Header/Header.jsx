@@ -85,7 +85,8 @@ export default function Header() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-[1000] bg-obsidian/85 backdrop-blur-md border-b border-brass/25 transition-all">
+    <>
+      <header className="fixed top-0 left-0 right-0 z-[1000] bg-obsidian/85 backdrop-blur-md border-b border-brass/25 transition-all">
       <div className="container-pia">
         <div className="flex items-center justify-between h-20">
           {/* Logo & Company Name */}
@@ -189,6 +190,7 @@ export default function Header() {
           </button>
         </div>
       </div>
+      </header>
 
       {/* Mobile Overlay */}
       <div
@@ -203,7 +205,7 @@ export default function Header() {
       <div
         id="pia-mobile-drawer"
         ref={drawerRef}
-        className={`fixed top-0 right-0 bottom-0 w-[310px] max-w-[85vw] bg-obsidian border-l border-brass/30 z-[1020] flex flex-col justify-between overflow-y-auto transition-transform duration-300 lg:hidden ${
+        className={`fixed top-0 right-0 bottom-0 h-dvh w-[310px] max-w-[85vw] bg-obsidian border-l border-brass/30 z-[1020] flex flex-col justify-between overflow-y-auto transition-transform duration-300 lg:hidden ${
           drawerOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         role="dialog"
@@ -212,11 +214,11 @@ export default function Header() {
       >
         <div>
           {/* Drawer Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-brass/25">
+          <div className="flex items-center justify-between gap-2 px-5 py-4 border-b border-brass/25">
             <Link
               href="/"
               onClick={closeDrawer}
-              className="inline-flex items-center no-underline group"
+              className="inline-flex items-center no-underline group min-w-0"
               aria-label="Plastid Interior & Architecture"
             >
               <BrandLogo variant="compact" />
@@ -225,7 +227,7 @@ export default function Header() {
               type="button"
               onClick={closeDrawer}
               aria-label="Close menu"
-              className="w-8 h-8 rounded border border-brass/35 flex items-center justify-center text-brass hover:bg-brass hover:text-obsidian transition-colors cursor-pointer bg-transparent"
+              className="w-8 h-8 shrink-0 rounded border border-brass/35 flex items-center justify-center text-brass hover:bg-brass hover:text-obsidian transition-colors cursor-pointer bg-transparent"
             >
               <X size={16} />
             </button>
@@ -394,6 +396,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </>
   )
 }

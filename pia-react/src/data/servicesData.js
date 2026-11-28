@@ -2,7 +2,7 @@
 // Plastid Interior & Architecture — Services Tree & SEO Content Data
 // ============================================================================
 
-export const SITE_URL = 'https://plastidbd.com'
+export const SITE_URL = 'https://pia.plastid-group.cloud'
 
 /**
  * Hierarchical Service Tree used by:
