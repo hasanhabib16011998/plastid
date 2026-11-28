@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Compass, Phone, Mail } from 'lucide-react'
 import Header from '../../components/Header/Header'
 import Footer from '../../components/Footer/Footer'
 import Breadcrumb from '../../components/Breadcrumb/Breadcrumb'
@@ -1452,58 +1452,65 @@ export default function ServiceDetail({ slugProp, initialProjects = [] }) {
                 </div>
 
                 {/* Direct Architect Consultation Card */}
-                <div
-                  className="sidebar-contact-box text-center"
-                  style={{
-                    borderRadius: '10px',
-                    overflow: 'hidden',
-                    border: '1px solid rgba(196, 155, 93, 0.38)',
-                    paddingBottom: 0,
-                    marginBottom: '24px',
-                  }}
-                >
-                  <div className="inner-content" style={{ padding: '38px 28px 36px' }}>
-                    <div className="icon-holder" style={{ paddingBottom: '16px' }}>
-                      <span className="icon-support1" />
+                <div className="relative overflow-hidden rounded-[10px] bg-obsidian border border-brass/40 shadow-[0_12px_32px_rgba(0,0,0,0.14)] mb-6 text-center">
+                  {/* Subtle brass top hairline & ambient glow */}
+                  <div
+                    className="h-[2px] w-full bg-gradient-to-r from-transparent via-brass to-transparent"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-32 rounded-full bg-brass/10 blur-2xl"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative px-7 pt-9 pb-8">
+                    <div className="mx-auto mb-5 w-14 h-14 rounded-full bg-brass/12 border border-brass/40 flex items-center justify-center text-brass shadow-[0_0_24px_rgba(197,164,109,0.15)]">
+                      <Compass size={26} strokeWidth={1.5} aria-hidden="true" />
                     </div>
-                    <h3 style={{ fontSize: '20px', lineHeight: '28px', marginBottom: '16px' }}>
-                      Plan Your {service.title} <br /> With Our Architects
+
+                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.2em] text-brass mb-2">
+                      Direct Consultation
+                    </span>
+
+                    <h3 className="font-serif text-[24px] leading-[1.25] font-semibold text-alabaster mb-3">
+                      Plan Your {service.title}
+                      <br />
+                      With Our Architects
                     </h3>
-                    <p
-                      style={{
-                        fontSize: '13px',
-                        lineHeight: '1.6',
-                        color: 'rgba(245, 243, 237, 0.78)',
-                        marginBottom: '18px',
-                      }}
-                    >
-                      Get a free initial site discussion, space layout advice, and an itemized budget estimate.
+
+                    <p className="text-[13.5px] leading-relaxed text-alabaster/75 mb-6">
+                      Get a free initial site discussion, space layout advice, and an itemized
+                      budget estimate.
                     </p>
-                    <div className="bottom-box" style={{ paddingTop: '20px' }}>
-                      <h2>
-                        <a
-                          href="tel:+8801768834417"
-                          style={{ color: '#C5A46D', textDecoration: 'none' }}
-                        >
-                          +880 1768834417
-                        </a>
-                      </h2>
-                      <span style={{ fontSize: '13px', opacity: 0.85 }}>
-                        Email:{' '}
+
+                    <div className="border-t border-brass/25 pt-5 mb-6 space-y-2.5">
+                      <a
+                        href="tel:+8801768834417"
+                        className="inline-flex items-center justify-center gap-2 text-lg font-semibold tracking-wide text-brass hover:text-alabaster transition-colors no-underline"
+                      >
+                        <Phone size={15} className="shrink-0" aria-hidden="true" />
+                        <span>+880 1768834417</span>
+                      </a>
+
+                      <div>
                         <a
                           href="mailto:plastidarchitecture@gmail.com"
-                          style={{ color: 'inherit', textDecoration: 'none' }}
+                          className="inline-flex items-center justify-center gap-1.5 text-xs text-alabaster/75 hover:text-brass transition-colors no-underline break-all"
                         >
-                          plastidarchitecture@gmail.com
+                          <Mail size={13} className="text-brass/80 shrink-0" aria-hidden="true" />
+                          <span>plastidarchitecture@gmail.com</span>
                         </a>
-                      </span>
+                      </div>
+
+                      <p className="text-[11px] tracking-wide text-alabaster/50 m-0 pt-0.5">
+                        Sat – Thu &middot; 9:00 AM – 6:00 PM
+                      </p>
                     </div>
-                    <div className="button" style={{ paddingTop: '24px' }}>
-                      <Link className="btn-one" href={contactHref}>
-                        Book Free Consultation
-                        <ChevronRight size={14} />
-                      </Link>
-                    </div>
+
+                    <Link className="btn-three w-full" href={contactHref}>
+                      Book Free Consultation
+                      <ChevronRight size={14} />
+                    </Link>
                   </div>
                 </div>
 
