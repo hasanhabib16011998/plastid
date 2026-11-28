@@ -50,6 +50,25 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export interface ProjectItem {
+  id: string;
+  number: string;
+  projectName: string;
+  title: string;
+  category: "Full-Stack" | "Frontend" | "IoT & Systems";
+  categoryLabel: string;
+  role: string;
+  duration: string;
+  description: string;
+  whatItIs: string;
+  techStack: string[];
+  keyFeatures: string[];
+  challenges: string;
+  myContribution: string[];
+  githubUrl: string;
+  liveDemoUrl?: string;
+}
+
 export const SITE_CONFIG = {
   brandName: "Hasan Habib.",
   fullName: "Hasan Habib",
@@ -57,22 +76,23 @@ export const SITE_CONFIG = {
     "Senior DevOps Engineer, System Architect & Full-Stack Growth Developer",
   location: "Dhaka, Bangladesh — Working Globally",
   locationShort: "Dhaka, Bangladesh (Available for Remote & International Contracts)",
-  email: "hello@hasan.dev",
-  whatsappNumber: "+8801700000000",
+  email: "habib899161@gmail.com",
+  whatsappNumber: "+8801969791730",
   whatsappUrl:
-    "https://wa.me/8801700000000?text=Hi%2C%20I%27d%20like%20to%20book%20a%20quick%20audit%20or%20discuss%20a%20project.",
-  siteUrl: "https://hasan.dev",
+    "https://wa.me/8801969791730?text=Hi%2C%20I%27d%20like%20to%20book%20a%20quick%20audit%20or%20discuss%20a%20project.",
+  siteUrl: "https://hasan.plastid-group.cloud",
   socials: {
-    linkedin: "https://linkedin.com/in/your-profile",
-    github: "https://github.com/your-username",
-    upwork: "https://www.upwork.com/freelancers/your-profile",
-    fiverr: "https://www.fiverr.com/your-profile",
+    linkedin: "www.linkedin.com/in/shah-md-hasan-habib",
+    github: "https://github.com/hasanhabib16011998",
+    upwork: "https://www.upwork.com/freelancers/~01062df5dc64524d8a?mp_source=share",
+    fiverr: "https://www.fiverr.com/s/YLeRe0N",
   },
 };
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "#home", id: "home" },
   { label: "My Works", href: "#works", id: "works" },
+  { label: "My Projects", href: "#projects", id: "projects" },
   { label: "My Services", href: "#services", id: "services" },
   { label: "My Skills", href: "#skills", id: "skills" },
   { label: "Contact Me", href: "#contact", id: "contact" },
@@ -388,6 +408,263 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "YouTube Management",
       "AI Commercial Video Production (Google Flow)",
     ],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "plastid",
+    number: "01",
+    projectName: "Plastid",
+    title: "Plastid Group of companies multi tenant single CMS setup platform",
+    category: "Full-Stack",
+    categoryLabel: "Multi-Tenant Platform",
+    role: "Full-Stack Developer",
+    duration: "2024 – Present",
+    description:
+      "A complete web platform hosting multiple business websites for showcasing projects, services, company information, and client work.",
+    whatItIs:
+      "A complete business platform for an interior-design company and its sister brands powered by a centralized CMS/API setup.",
+    techStack: ["Next.js", "React", "Docker", "Nginx", "CMS/API stack"],
+    keyFeatures: [
+      "Project showcase and dedicated service pages across multiple business brands",
+      "Responsive interface optimized for fast loading and clean presentation",
+      "Dockerized multi-service deployment behind an Nginx reverse proxy",
+      "Centralized CMS/API support for streamlined multi-brand content operations",
+    ],
+    challenges:
+      "Consolidating multiple independent brand websites onto a single CMS and server architecture without sacrificing frontend speed, isolation, or maintainability.",
+    myContribution: [
+      "Designed and developed the web interface and multi-tenant application structure",
+      "Configured Docker containers, Nginx routing, and centralized CMS/API integration",
+      "Structured reusable layouts for project portfolios, service pages, and company profiles",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/plastid",
+  },
+  {
+    id: "nirbhoy",
+    number: "02",
+    projectName: "Nirbhoy",
+    title: "Nirbhoy — Safety & Support Platform",
+    category: "Full Stack",
+    categoryLabel: "Safety & Support Web App",
+    role: "Full Stack Developer",
+    duration: "2026",
+    description:
+      "A web application focused on women's safety and support services, providing useful information and an accessible user interface.",
+    whatItIs:
+      "A JavaScript-based web application with a focused safety and service-oriented user experience.",
+    techStack: ["Django", "React", "Tailwind", "Redis", "Postgres"],
+    keyFeatures: [
+      "Responsive pages tailored for quick mobile and desktop access",
+      "Interactive UI components for navigating safety and support resources",
+      "Accessible, clear presentation of practical support content",
+    ],
+    challenges:
+      "Ensuring rapid clarity and accessibility under urgent user scenarios while keeping the frontend lightweight across low-bandwidth devices.",
+    myContribution: [
+      "Developed the website interface and responsive page layouts",
+      "Built reusable frontend components and interactive navigation flows",
+      "Structured practical safety and support content for effortless readability",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/nirbhoy",
+  },
+  {
+    id: "ankur",
+    number: "03",
+    projectName: "Ankur",
+    title: "Ankur — Custom Web Application",
+    category: "Full-Stack",
+    categoryLabel: "Custom Web Application",
+    role: "Full-Stack Developer",
+    duration: "2024",
+    description:
+      "A custom web application for Ankur, designed to present information or deliver a focused digital service.",
+    whatItIs: "A custom web application built for the Ankur project.",
+    techStack: ["Web Application Stack (See GitHub Repository)"],
+    keyFeatures: [
+      "Custom-tailored web interface structured around Ankur's core brand and workflow",
+      "Responsive layout built for clean cross-device delivery",
+      "Modular codebase ready for iterative feature expansion",
+    ],
+    challenges:
+      "Translating project-specific requirements into a focused, maintainable web application architecture.",
+    myContribution: [
+      "Architected and implemented the core web application structure",
+      "Built responsive views and integrated project-specific functionality",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/Ankur",
+  },
+  {
+    id: "django-pms",
+    number: "04",
+    projectName: "django_pms",
+    title: "Project Management System",
+    category: "Full-Stack",
+    categoryLabel: "Collaborative SaaS",
+    role: "Full-Stack Developer",
+    duration: "2023 – 2024",
+    description:
+      "A Django-based project-management application with accounts, teams, projects, tasks, attachments, comments, and notifications.",
+    whatItIs: "A collaborative project-management platform built with Django.",
+    techStack: [
+      "Django",
+      "Python",
+      "PostgreSQL/MySQL",
+      "Redis",
+      "Celery",
+      "Docker",
+      "HTML/CSS",
+    ],
+    keyFeatures: [
+      "User authentication, role-aware accounts, and team workspaces",
+      "End-to-end project and task tracking with file attachments and threaded comments",
+      "Asynchronous notifications and background workflows powered by Celery and Redis",
+      "Containerized Docker setup for consistent development and deployment",
+    ],
+    challenges:
+      "Coordinating relational team permissions alongside non-blocking background notifications and file attachments without slowing down core task views.",
+    myContribution: [
+      "Built the Django backend data models, team permissions, and core task workflows",
+      "Integrated Celery workers with Redis for asynchronous notifications and background jobs",
+      "Created the interactive dashboard interface and Dockerized the full service stack",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/django_pms",
+  },
+  {
+    id: "nextjs-inventory-management",
+    number: "05",
+    projectName: "Next.js Inventory Management",
+    title: "Inventory Management System",
+    category: "Full-Stack",
+    categoryLabel: "Inventory & Operations",
+    role: "Full-Stack Developer",
+    duration: "2024",
+    description:
+      "A Next.js inventory application for managing products, stock, suppliers, and inventory data through a modern web interface.",
+    whatItIs: "A Next.js-based inventory management application.",
+    techStack: [
+      "Next.js",
+      "React",
+      "JavaScript",
+      "Node.js",
+      "REST APIs",
+      "Database",
+    ],
+    keyFeatures: [
+      "Product catalog and real-time stock level management workflows",
+      "Supplier tracking and structured inventory records",
+      "Modern dashboard views for quick operational oversight",
+      "REST API integration for reliable CRUD data flows",
+    ],
+    challenges:
+      "Keeping inventory state, stock adjustments, and supplier records synchronized cleanly across dashboard views and backend APIs.",
+    myContribution: [
+      "Developed the Next.js frontend interface and operational dashboard views",
+      "Implemented application data flows connecting product, stock, and supplier endpoints",
+      "Structured reusable UI tables and forms for fast inventory updates",
+    ],
+    githubUrl:
+      "https://github.com/hasanhabib16011998/nextJS_inventory_management",
+  },
+  {
+    id: "gsap-animation-project",
+    number: "06",
+    projectName: "GSAP Animation Project",
+    title: "Interactive GSAP Website",
+    category: "Frontend",
+    categoryLabel: "Motion & Interaction Design",
+    role: "Frontend Developer",
+    duration: "2024",
+    description:
+      "A modern animated website demonstrating engaging transitions, scroll effects, and polished UI interactions.",
+    whatItIs:
+      "A React website demonstrating modern animation and interaction design.",
+    techStack: ["React", "Vite", "JavaScript", "GSAP", "HTML", "CSS"],
+    keyFeatures: [
+      "Fluid GSAP timeline animations and choreographed section reveals",
+      "Scroll-triggered motion effects synchronized to user viewport progress",
+      "Smooth page transitions and micro-interactions with responsive presentation",
+    ],
+    challenges:
+      "Maintaining 60fps animation smoothness across desktop and mobile viewports while properly cleaning up GSAP timelines inside React's component lifecycle.",
+    myContribution: [
+      "Implemented the responsive layout and component structure in React + Vite",
+      "Engineered GSAP timelines, scroll effects, and interactive transition behaviors",
+      "Tuned motion timing and easing curves for a polished user experience",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/gsap_animation_project",
+  },
+  {
+    id: "django-react-ecommerce",
+    number: "07",
+    projectName: "Django + React Ecommerce",
+    title: "Full-Stack Ecommerce Platform",
+    category: "Full-Stack",
+    categoryLabel: "E-Commerce",
+    role: "Full-Stack Developer",
+    duration: "2023 – 2024",
+    description:
+      "A Django and React ecommerce application with separate backend and frontend for product and store functionality.",
+    whatItIs:
+      "A full-stack ecommerce platform using Django REST Framework and React.",
+    techStack: [
+      "Django",
+      "Django REST Framework",
+      "React",
+      "JavaScript",
+      "PostgreSQL/MySQL",
+    ],
+    keyFeatures: [
+      "Decoupled Django REST Framework backend APIs with relational product data",
+      "Separate React frontend application for browsing products and store workflows",
+      "Structured product presentation, cart flows, and order-ready architecture",
+    ],
+    challenges:
+      "Designing clean API contracts and state management between a decoupled Django REST backend and a responsive React storefront.",
+    myContribution: [
+      "Developed backend REST APIs, serializers, and database models in Django",
+      "Built the React storefront interface and reusable product components",
+      "Connected frontend and backend applications with end-to-end store workflows",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/django-react-ecommerce",
+  },
+  {
+    id: "smart-poultry-iot",
+    number: "08",
+    projectName: "Smart Poultry IoT",
+    title: "Smart Poultry Farm Monitoring System",
+    category: "IoT & Systems",
+    categoryLabel: "IoT & Embedded Systems",
+    role: "IoT Developer",
+    duration: "2023",
+    description:
+      "An end-to-end IoT solution that monitors temperature, humidity, and ammonia levels and controls poultry-farm equipment through an ESP32 and Django dashboard.",
+    whatItIs:
+      "A smart-farm system combining sensors, hardware, MQTT messaging, and a Django dashboard.",
+    techStack: [
+      "Django",
+      "Python",
+      "ESP32",
+      "Arduino C++",
+      "MQTT",
+      "HiveMQ",
+      "HTML/CSS",
+    ],
+    keyFeatures: [
+      "Real-time monitoring of temperature, humidity, and ammonia gas levels",
+      "Configurable threshold controls for automated farm equipment actuation",
+      "Low-latency bidirectional MQTT communication via HiveMQ broker",
+      "Django web dashboard with persistent telemetry storage and remote device controls",
+    ],
+    challenges:
+      "Maintaining reliable bidirectional telemetry and fail-safe threshold actuation between physical ESP32 hardware sensors and the Django web dashboard over MQTT.",
+    myContribution: [
+      "Programmed ESP32 firmware in Arduino C++ to read environmental sensors and control relays",
+      "Integrated MQTT messaging via HiveMQ for real-time telemetry and remote commands",
+      "Built the Django backend, telemetry database storage, and web control dashboard",
+    ],
+    githubUrl: "https://github.com/hasanhabib16011998/smart_poultry_IoT",
   },
 ];
 

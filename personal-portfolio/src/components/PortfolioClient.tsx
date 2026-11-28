@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "./Navbar";
 import HeroSection from "./HeroSection";
 import WorksSection from "./WorksSection";
+import ProjectsSection from "./ProjectsSection";
 import ServicesSection from "./ServicesSection";
 import SkillsSection from "./SkillsSection";
 import ContactSection from "./ContactSection";
@@ -28,6 +29,7 @@ export default function PortfolioClient() {
           selectedCaseStudyId={selectedCaseStudyId}
           onSelectCaseStudy={setSelectedCaseStudyId}
         />
+        <ProjectsSection />
         <ServicesSection onSelectService={setSelectedService} />
         <SkillsSection />
         <ContactSection

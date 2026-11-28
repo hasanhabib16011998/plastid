@@ -69,7 +69,7 @@ export default function Navbar() {
         </a>
 
         {/* Center: Desktop Nav Links */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeId === link.id;
             return (

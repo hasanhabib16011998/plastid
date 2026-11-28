@@ -126,6 +126,20 @@ services:
       - web-network
     restart: always
 
+  my-portfolio:
+    container_name: portfolio
+    build:
+      context: ./personal-portfolio
+      dockerfile: Dockerfile.prod
+    expose:
+      - "5174"
+    env_file:
+      - .env
+    networks:
+      - default
+      - web-network
+    restart: always
+
 volumes:
   postgres_data_prod:
     driver: local
