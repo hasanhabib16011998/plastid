@@ -446,7 +446,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "02",
     projectName: "Nirbhoy",
     title: "Nirbhoy — Safety & Support Platform",
-    category: "Full Stack",
+    category: "Full-Stack",
     categoryLabel: "Safety & Support Web App",
     role: "Full Stack Developer",
     duration: "2026",
