@@ -82,10 +82,10 @@ export const SITE_CONFIG = {
     "https://wa.me/8801969791730?text=Hi%2C%20I%27d%20like%20to%20book%20a%20quick%20audit%20or%20discuss%20a%20project.",
   siteUrl: "https://hasan.plastid-group.cloud",
   socials: {
-    linkedin: "www.linkedin.com/in/shah-md-hasan-habib",
+    linkedin: "https://linkedin.com/in/shah-md-hasan-habib",
     github: "https://github.com/hasanhabib16011998",
     upwork: "https://www.upwork.com/freelancers/~01062df5dc64524d8a?mp_source=share",
-    fiverr: "https://www.fiverr.com/s/YLeRe0N",
+    fiverr: "https://www.fiverr.com/plastid_it",
   },
 };
 
