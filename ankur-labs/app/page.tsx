@@ -1,6 +1,7 @@
 import PageReveal from "@/components/PageReveal";
 import Navbar from "@/components/Navbar"
 import Hero from "./components/Hero";
+import LogoCloud from "./components/LogoCloud";
 
 export default function HomePage() {
   return (
@@ -10,6 +11,7 @@ export default function HomePage() {
       <div className="px-3">
         <Hero/>
       </div>
+      <LogoCloud/>
     </main>
   )
 }
