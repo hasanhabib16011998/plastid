@@ -65,11 +65,11 @@ export default function RootLayout({
             `,
           }}
         />
-        <script
+        {/* <script
           src="https://www.googletagmanager.com/gtag/js?id=G-21W8T1C4M8"
           async
-        />
-        <script
+        /> */}
+        {/* <script
           dangerouslySetInnerHTML={{
             __html: `
               !function(f,b,e,v,n,t,s){
@@ -82,19 +82,19 @@ export default function RootLayout({
               fbq('track', 'PageView');
             `,
           }}
-        />
-        <noscript>
+        /> */}
+        {/* <noscript>
           <img
             height="1"
             width="1"
             style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=2337836320038792&ev=PageView&noscript=1"
           />
-        </noscript>
-        <script
+        </noscript> */}
+        {/* <script
           src="https://kit.fontawesome.com/711261502f.js"
           crossOrigin="anonymous"
-        />
+        /> */}
       </head>
       <body className="bg-[#EFEEEC] min-h-full flex flex-col">
         <ClientLayout>{children}</ClientLayout>
