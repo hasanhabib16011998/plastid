@@ -104,31 +104,20 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (mobileMenu && mobileMenuRef.current) {
-      gsap.fromTo(mobileMenuRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.3, ease: "power2.out" }
-      );
+    if (mobileMenu) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
     }
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileMenu]);
 
   const closeMobileMenu = () => {
-    if (mobileMenuRef.current) {
-      gsap.to(mobileMenuRef.current, {
-        opacity: 0,
-        duration: 0.3,
-        ease: "power2.in",
-        onComplete: () => {
-          setMobileMenu(false);
-          setExpandedMobileItem(null);
-        }
-      });
-
-    } else {
-      setMobileMenu(false);
-      setExpandedMobileItem(null);
-    }
-  }
+    setMobileMenu(false);
+    setExpandedMobileItem(null);
+  };
 
   const handleNavHover = (e: React.MouseEvent<HTMLElement>) => {
     const target = e.currentTarget;
@@ -231,7 +220,7 @@ export default function Navbar() {
       >
         <div className={`absolute inset-0 transition-all duration-500 ${isAtTop ? "bg-transparent" : "bg-white/70 backdrop-blur-sm lg:mx-4 z-90"} ${hideAnnouncement || !isAtTop ? "lg:rounded-full lg:top-2.5" : "lg:top-2.5"}`} />
 
-        <div className="relative w-full flex items-center justify-between px-4 lg:px-6">
+        <div className={`relative w-full flex items-center justify-between px-4 lg:px-6 transition-opacity duration-300 ${mobileMenu ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
           <Link
             href="/"
             aria-label="Ankur Labs"
@@ -351,21 +340,20 @@ export default function Navbar() {
               setMobileMenu(!mobileMenu);
               setExpandedMobileItem(null);
             }}
-            className={`lg:hidden inline-flex items-cenetr justify-center w-12 h-8 ${isAtTop ? "text-white" : "text-gray-900 z-100"}`}
+            className="lg:hidden inline-flex items-center justify-center w-12 h-8 text-grey-900 z-100 cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenu}
           >
             <div className="flex w-5 h-2 flex-col items-start justify-between">
               <div
-                className={`w-full h-px transition-transform duration-500 ${mobileMenu
-                  ? `transform -rotate-45 translate-y-1 ${isAtTop ? "bg-white" : "bg-gray-900"}`
-                  : "bg-current"
-                  }`}
+                className={`w-full h-px bg-current transition-transform duration-300 ${
+                  mobileMenu ? "rotate-45 translate-y-[3.5px]" : ""
+                }`}
               />
               <div
-                className={`w-full h-px transition-transform duration-500 ${mobileMenu
-                  ? `transform -rotate-45 translate-y-1 ${isAtTop ? "bg-white" : "bg-gray-900"}`
-                  : "bg-current"
-                  }`}
+                className={`w-full h-px bg-current transition-transform duration-300 ${
+                  mobileMenu ? "-rotate-45 -translate-y-[3.5px]" : ""
+                }`}
               />
             </div>
           </button>
@@ -373,26 +361,203 @@ export default function Navbar() {
         </div>
       </div>
 
-      {mobileMenu && (
-        <div
-          ref={mobileMenuRef}
-          className="fixed inset-0 z-50 lg:hidden p-1 backdrop-blur-sm"
-          onClick={closeMobileMenu}
-        >
-          <div className="w-full h-full bg-grey-900/85 rounded-3xl p-4 flex flex-col" onClick={(e)=> e.stopPropagation()}>
-          <div className="flex items-center justify-between mb-10">
+      <AnimatePresence>
+        {mobileMenu && (
+          <motion.div
+            ref={mobileMenuRef}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-110 lg:hidden p-2 bg-black/30 backdrop-blur-md"
+            onClick={closeMobileMenu}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full h-full bg-grey-900/95 rounded-3xl p-5 flex flex-col justify-between overflow-hidden shadow-2xl border border-white/10"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Top bar: Logo + Close button */}
+              <div className="flex items-center justify-between pb-5">
+                <Link
+                  href="/"
+                  onClick={closeMobileMenu}
+                  aria-label="Ankur Labs"
+                  className="w-28 inline-flex text-white"
+                >
+                  <Logo />
+                </Link>
+                <button
+                  onClick={closeMobileMenu}
+                  aria-label="Close menu"
+                  className="w-10 h-10 -mr-2 flex items-center justify-center text-white/90 hover:text-mint transition-colors duration-200 cursor-pointer"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  >
+                    <path d="M4 4L16 16M16 4L4 16" />
+                  </svg>
+                </button>
+              </div>
 
-          </div>
-          </div>
-        </div>
-      )}
+              {/* Navigation items with hairline dividers & smooth accordion */}
+              <nav className="flex-1 overflow-y-auto divide-y divide-white/15 border-y border-white/15">
+                {navItems.map((item, idx) => {
+                  const isExpanded = expandedMobileItem === item.label;
+
+                  return (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{
+                        delay: 0.05 + idx * 0.04,
+                        duration: 0.3,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {item.children ? (
+                        <div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedMobileItem(isExpanded ? null : item.label)
+                            }
+                            aria-expanded={isExpanded}
+                            className="w-full py-4 flex items-center justify-between text-left group cursor-pointer"
+                          >
+                            <span
+                              className={`text-2xl font-medium tracking-tight transition-colors duration-200 ${
+                                isExpanded
+                                  ? "text-mint"
+                                  : "text-white group-hover:text-mint"
+                              }`}
+                            >
+                              {item.label}
+                            </span>
+                            <span
+                              className={`w-7 h-7 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                                isExpanded
+                                  ? "border-mint text-mint rotate-180"
+                                  : "border-white/25 text-white/80 group-hover:border-mint group-hover:text-mint"
+                              }`}
+                            >
+                              <svg
+                                width="12"
+                                height="12"
+                                viewBox="0 0 12 12"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <path d="M2.5 4.5L6 8L9.5 4.5" />
+                              </svg>
+                            </span>
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{
+                                  duration: 0.3,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                                className="overflow-hidden"
+                              >
+                                <div className="pb-4 pl-1 flex flex-col gap-1">
+                                  {item.children.map((child, childIdx) => (
+                                    <motion.div
+                                      key={child.label}
+                                      initial={{ opacity: 0, x: -8 }}
+                                      animate={{ opacity: 1, x: 0 }}
+                                      transition={{
+                                        delay: childIdx * 0.03,
+                                        duration: 0.2,
+                                      }}
+                                    >
+                                      <Link
+                                        href={child.href}
+                                        onClick={closeMobileMenu}
+                                        className="block py-1.5 text-base text-white/75 hover:text-mint hover:translate-x-1 transition-all duration-200"
+                                      >
+                                        {child.label}
+                                      </Link>
+                                    </motion.div>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className="py-4 flex items-center justify-between text-2xl font-medium tracking-tight text-white hover:text-mint transition-colors duration-200"
+                        >
+                          <span className="inline-flex items-center gap-2">
+                            {item.label}
+                            {item.label === "Work" && (
+                              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-mint text-grey-900 font-semibold leading-none">
+                                25
+                              </span>
+                            )}
+                          </span>
+                        </Link>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </nav>
+
+              {/* Bottom CTA button */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={{ delay: 0.2, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="pt-5"
+              >
+                <Link
+                  href="/contact/"
+                  onClick={closeMobileMenu}
+                  className="group w-full py-3.5 px-6 rounded-full bg-white text-grey-900 font-medium text-sm flex items-center justify-center gap-2 hover:bg-mint transition-colors duration-300"
+                >
+                  <span>Get In Touch</span>
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 13 13"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    <path d="M3 10L10 3M10 3H4.5M10 3V8.5" />
+                  </svg>
+                </Link>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
-  )
-
-
-
-
-
-
-
+  );
 }

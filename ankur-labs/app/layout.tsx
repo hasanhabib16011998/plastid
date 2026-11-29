@@ -3,7 +3,7 @@ import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 
 export const metadata: Metadata = {
-  title: "Rise at Seven | Award Winning Search-First Content Marketing Agency",
+  title: "Ankur Labs | Your Trusted Partner In Growing Your Business",
   description:
     "Rise at Seven is a search-first content marketing agency with offices in London, Sheffield, Manchester & New York that specialises in SEO, Digital PR,…",
 };
