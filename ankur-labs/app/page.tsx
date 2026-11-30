@@ -2,6 +2,7 @@ import PageReveal from "@/components/PageReveal";
 import Navbar from "@/components/Navbar"
 import Hero from "./components/Hero";
 import LogoCloud from "./components/LogoCloud";
+import AboutPreview from "./components/AboutPreview";
 
 export default function HomePage() {
   return (
@@ -12,6 +13,7 @@ export default function HomePage() {
         <Hero/>
       </div>
       <LogoCloud/>
+      <AboutPreview/>
     </main>
   )
 }
