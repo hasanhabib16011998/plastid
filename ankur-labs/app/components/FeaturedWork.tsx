@@ -69,19 +69,19 @@ export default function FeaturedWork() {
             const images = imagesRef.current;
             if (!container || !names || !images) return;
 
-            const imagesScroll = images.offsetHeight - container.offsetHeight;
-            const namesScroll = names.offsetHeight - (container.offsetHeight * 0.45);
+            const getImagesScroll = () => Math.max(0, images.offsetHeight - container.offsetHeight);
+            const getNamesScroll = () => Math.max(0, names.offsetHeight - container.offsetHeight * 0.45);
 
             const tl = gsap.timeline({
                 scrollTrigger: {
                     ...pinConfig,
                     trigger: container,
-                    end: () => `+=${imagesScroll}`,
+                    end: () => `+=${getImagesScroll()}`,
                 },
             });
 
-            tl.to(images, { y: -imagesScroll, ease: "none" }, 0);
-            tl.to(names, { y: -namesScroll, ease: "none" }, 0);
+            tl.to(images, { y: () => -getImagesScroll(), ease: "none" }, 0);
+            tl.to(names, { y: () => -getNamesScroll(), ease: "none" }, 0);
         });
 
         mm.add("(max-width: 1023px)", () => {
@@ -89,17 +89,17 @@ export default function FeaturedWork() {
             const mobileCards = mobileCardsRef.current;
             if (!container || !mobileCards) return;
 
-            const scrollDistance = mobileCards.offsetHeight - container.offsetHeight;
+            const getScrollDistance = () => Math.max(0, mobileCards.offsetHeight - container.offsetHeight);
 
             const tl = gsap.timeline({
                 scrollTrigger: {
                     ...pinConfig,
                     trigger: container,
-                    end: () => `+=${scrollDistance}`,
+                    end: () => `+=${getScrollDistance()}`,
                 }
             });
 
-            tl.to(mobileCards, { y: -scrollDistance, ease: "none" }, 0);
+            tl.to(mobileCards, { y: () => -getScrollDistance(), ease: "none" }, 0);
         });
 
         return () => mm.revert();
@@ -200,7 +200,7 @@ export default function FeaturedWork() {
                                     </span>
                                 </div>
                                 
-                                <div className="absolute bottom-6 left-6 right-6 text-white.text-left">
+                                <div className="absolute bottom-6 left-6 right-6 text-white text-left">
                                     <div className="flex flex-col gap-1">
                                         <p className="text-base font-mono">
                                             [{work.timeline}]

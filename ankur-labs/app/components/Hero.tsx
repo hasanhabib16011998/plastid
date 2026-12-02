@@ -35,61 +35,61 @@ export default function Hero() {
     const hero = heroRef.current;
     if (!hero) return;
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
 
-    tl.to(hero.querySelector(".hero-bg"), { scale: 1.1, duration: 1 }, 0);
+      tl.to(hero.querySelector(".hero-bg"), { scale: 1.1, duration: 1 }, 0);
 
-    const titleLines = titleRef.current?.querySelectorAll(".title-line");
-    if (titleLines) {
-      titleLines.forEach((line) => {
-        const letters = line.querySelectorAll(".letter");
+      const titleLines = titleRef.current?.querySelectorAll(".title-line");
+      if (titleLines) {
+        titleLines.forEach((line) => {
+          const letters = line.querySelectorAll(".letter");
+          gsap.fromTo(
+            letters,
+            { y: 112, opacity: 1 },
+            {
+              y: 0,
+              duration: 0.8,
+              stagger: 0.03,
+              ease: "power3.out",
+              delay: 0.5,
+            },
+          );
+        });
+      }
+
+      const betweenImage = imageRef.current;
+
+      if (betweenImage) {
+        const targetWidth = betweenImage.offsetWidth;
+
+        gsap.set(betweenImage, { width: 0, opacity: 0 });
+
+        gsap.to(betweenImage, {
+          width: targetWidth,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power3.inOut",
+          delay: 1.2,
+        });
+
         gsap.fromTo(
-          letters,
-          { y: 112, opacity: 1 },
-          {
-            y: 0,
-            duration: 0.8,
-            stagger: 0.03,
-            ease: "power3.out",
-            delay: 0.5,
-          },
+          betweenImage.querySelector("div"),
+          { scale: 1.5 },
+          { scale: 1, duration: 1.5, ease: "power3.out", delay: 1.2 },
         );
-      });
-    }
-
-    const categoryWord = titleRef.current?.querySelector(".word-category");
-    const leadersWord = titleRef.current?.querySelector(".word-leaders");
-    const betweenImage = imageRef.current;
-
-    if (betweenImage) {
-      const targetWidth = betweenImage.offsetWidth;
-
-      gsap.set(betweenImage, { width: 0, opacity: 0 });
-
-      gsap.to(betweenImage, {
-        width: targetWidth,
-        opacity: 1,
-        duration: 1.2,
-        ease: "power3.inOut",
-        delay: 1.2,
-      });
-
-      gsap.fromTo(
-        betweenImage.querySelector("div"),
-        { scale: 1.5 },
-        { scale: 1, duration: 1.5, ease: "power3.out", delay: 1.2 },
-      );
-    }
+      }
+    }, heroRef);
 
     return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+      ctx.revert();
     };
   }, [randomImage]);
 
