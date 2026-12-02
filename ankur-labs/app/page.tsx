@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar"
 import Hero from "./components/Hero";
 import LogoCloud from "./components/LogoCloud";
 import AboutPreview from "./components/AboutPreview";
+import FeaturedWork from "./components/FeaturedWork";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,9 @@ export default function HomePage() {
       </div>
       <LogoCloud/>
       <AboutPreview/>
+      <div className="p-3">
+        <FeaturedWork/>
+      </div>
     </main>
   )
 }

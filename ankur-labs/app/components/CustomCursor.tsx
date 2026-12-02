@@ -1,6 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight, Play, Plus } from "lucide-react";
+
+const cursorIcons: Record<string, typeof ArrowUpRight> = {
+    "arrow-up-right": ArrowUpRight,
+    "fa-arrow-up-right": ArrowUpRight,
+    "arrow-right": ArrowRight,
+    "fa-arrow-right": ArrowRight,
+    plus: Plus,
+    "fa-plus": Plus,
+    play: Play,
+    "fa-play": Play,
+};
 
 export default function CustomCursor() {
     const cursorRef = useRef<HTMLDivElement>(null);
@@ -53,9 +65,12 @@ export default function CustomCursor() {
                 } ${text ? "w-auto px-6 py-3" : ""}`}
             style={{ transition: "transform 0.3s ease, width 0.3s ease, height 0.3s ease" }}
         >
-            {icon && (
-                <i className={`fa-regular fa-sharp ${icon} text-2xl lg:text-4xl absolute top-1/2 left-1/2 -translate-x-1/2  -translate-y-1/2`} />
-            )}
+            {icon && (() => {
+                const IconComponent = cursorIcons[icon] ?? ArrowUpRight;
+                return (
+                    <IconComponent className="w-6 h-6 lg:w-9 lg:h-9 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+                );
+            })()}
             {text && (
                 <span className="text-lg font-medium whitespace-nowrap">{text}</span>
             )}

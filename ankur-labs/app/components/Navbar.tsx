@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import Logo from "@/components/Logo";
 
 interface NavItem {
@@ -245,8 +246,8 @@ export default function Navbar() {
                   }
                 }}>
 
-                  <Link href={item.href} className={`nav-item-link relative z-100 px-4 py-1 flex items-center font-medium transition-all duration-200 ease-in-out ${isAtTop ? "text-white hover:text-gray-900 group rounded-full" : "text-gray-900 rounded-full"} ${item.children && activeSubmenu === item.label && "text-gray-900!"}`}>
-                    {item.label} {item.children && <i className="fa-sharp fa-regular fa-plus" />}
+                  <Link href={item.href} className={`nav-item-link relative z-100 px-4 py-1 flex items-center gap-1 font-medium transition-all duration-200 ease-in-out ${isAtTop ? "text-white hover:text-gray-900 group rounded-full" : "text-gray-900 rounded-full"} ${item.children && activeSubmenu === item.label && "text-gray-900!"}`}>
+                    {item.label} {item.children && <Plus className="w-3.5 h-3.5" />}
                     {item.label === "Work" && <span className="text-[8px] px-1 py-0.5 rounded-full bg-mint text-gray-900 absolute -top-2 group-hover:-top-4 right-0.5 transition-all duration-200 ease-in-out ">25</span>}
                   </Link>
 
@@ -311,7 +312,7 @@ export default function Navbar() {
                               href={item.href}
                               className="bg-black text-white px-6 py-3 rounded-full hover:rounded-md text-sm font-semibold flex items-center gap-3 transition-all group/btn"
                             >
-                              View All Services <i className="fa-sharp fa-regular fa-arrow-right -rotate-45 group-hover/btn:rotate-0 transition-transform" />
+                              View All Services <ArrowRight className="w-4 h-4 -rotate-45 group-hover/btn:rotate-0 transition-transform" />
                             </Link>
                           </div>
                           }
@@ -330,8 +331,8 @@ export default function Navbar() {
             className={`group hidden lg:inline-flex items-center gap-x-2 px-6 py-3 rounded-full font-medium text-sm transition-all duration-500 hover:rounded-lg z-100 ${isAtTop ? "text-grey-900 bg-white" : "text-white bg-grey-900"} transition-transform duration-300 ease-in-out`}
           >
             <span className="relative overflow-hidden">
-              <span className="transition inline-block group-hover:-translate-y-6">Get in touch <i className="fa-sharp fa-regular fa-arrow-up-right" /></span>
-              <span className="absolute top-0 left-0 translate-y-6 group-hover:translate-y-0 transition">Get in touch <i className="fa-sharp fa-regular fa-arrow-up-right" /></span>
+              <span className="transition inline-flex items-center gap-1 group-hover:-translate-y-6">Get in touch <ArrowUpRight className="w-3.5 h-3.5" /></span>
+              <span className="absolute top-0 left-0 inline-flex items-center gap-1 translate-y-6 group-hover:translate-y-0 transition">Get in touch <ArrowUpRight className="w-3.5 h-3.5" /></span>
             </span>
           </Link>
 

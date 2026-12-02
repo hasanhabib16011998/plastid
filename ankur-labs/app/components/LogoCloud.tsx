@@ -32,6 +32,11 @@ const logos = [
 export default function LogoCloud() {
   const swiperRef = useRef<any>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const pauseAnimation = () => {
     setIsPaused(true);
@@ -61,38 +66,42 @@ export default function LogoCloud() {
             <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#EFEEEC] to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#EFEEEC] to-transparent z-10 pointer-events-none" />
 
-            <Swiper
-              modules={[Autoplay]}
-              slidesPerView="auto"
-              spaceBetween={90}
-              loop={true}
-              autoplay={{
-                delay: 0,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
-              speed={3000}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                if (isPaused) swiper.autoplay.stop();
-              }}
-              className="logo-swiper"
-            >
-              {logos.map((logo, index) => (
-                <SwiperSlide
-                  key={`${logo.name}-${index}`}
-                  style={{ width: "auto" }}
-                >
-                  <div className="h-14 aspect-[20/9] rounded-x1 flex items-center justify-center text-white font-bold text-lg pointer-events-none">
-                    <img
-                      src={logo.src}
-                      alt=""
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {mounted ? (
+              <Swiper
+                modules={[Autoplay]}
+                slidesPerView="auto"
+                spaceBetween={90}
+                loop={true}
+                autoplay={{
+                  delay: 0,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                speed={3000}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                  if (isPaused) swiper.autoplay.stop();
+                }}
+                className="logo-swiper"
+              >
+                {logos.map((logo, index) => (
+                  <SwiperSlide
+                    key={`${logo.name}-${index}`}
+                    style={{ width: "auto" }}
+                  >
+                    <div className="h-14 aspect-[20/9] rounded-x1 flex items-center justify-center text-white font-bold text-lg pointer-events-none">
+                      <img
+                        src={logo.src}
+                        alt=""
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="h-14" />
+            )}
           </div>
         </div>
 
@@ -105,38 +114,42 @@ export default function LogoCloud() {
             <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-[#EFEEEC] to-transparent z-10 pointer-events-none" />
             <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-[#EFEEEC] to-transparent z-10 pointer-events-none" />
 
-            <Swiper
-              modules={[Autoplay]}
-              slidesPerView="auto"
-              spaceBetween={32}
-              loop={true}
-              autoplay={{
-                delay: 0,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
-              speed={3000}
-              onSwiper={(swiper) => {
-                swiperRef.current = swiper;
-                if (isPaused) swiper.autoplay.stop();
-              }}
-              className="logo-swiper"
-            >
-              {logos.map((logo, index) => (
-                <SwiperSlide
-                  key={`${logo.name}-${index}`}
-                  style={{ width: "auto" }}
-                >
-                  <div className="h-12 aspect-[20/9] rounded-x1 flex items-center justify-center text-white font-bold text-lg pointer-events-none">
-                    <img
-                      src={logo.src}
-                      alt=""
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+            {mounted ? (
+              <Swiper
+                modules={[Autoplay]}
+                slidesPerView="auto"
+                spaceBetween={32}
+                loop={true}
+                autoplay={{
+                  delay: 0,
+                  disableOnInteraction: false,
+                  pauseOnMouseEnter: true,
+                }}
+                speed={3000}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                  if (isPaused) swiper.autoplay.stop();
+                }}
+                className="logo-swiper"
+              >
+                {logos.map((logo, index) => (
+                  <SwiperSlide
+                    key={`${logo.name}-${index}`}
+                    style={{ width: "auto" }}
+                  >
+                    <div className="h-12 aspect-[20/9] rounded-x1 flex items-center justify-center text-white font-bold text-lg pointer-events-none">
+                      <img
+                        src={logo.src}
+                        alt=""
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+            ) : (
+              <div className="h-12" />
+            )}
           </div>
         </div>
       </div>
