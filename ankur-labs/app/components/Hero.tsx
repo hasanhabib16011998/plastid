@@ -108,7 +108,7 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-screen overflow-hidden rounded-3xl mt-2"
+      className="relative w-full h-[calc(100dvh-64px)] overflow-hidden rounded-3xl mt-2"
     >
       <div className="hero-bg absolute inset-0 z-0 transition transform">
         <div
@@ -118,7 +118,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gray-900/40"></div>
       </div>
 
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-24 pb-8 lg:px-8 lg:pt-28 lg:pb-12">
+      <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 pt-24 pb-8 lg:px-8 lg:pt-28 lg:pb-12">
         <div className="flex flex-col items-center justify-center text-center gap-3 mb-6 text-white/90">
           <p className="text-xs uppercase tracking-wider font-medium max-w-md leading-snug">
             #1 Most Recommended <br /> Content Marketing Agency

@@ -94,17 +94,17 @@ export default function OurServices() {
                 </div>
 
                 <div className="md:hidden flex flex-col">
-                    {services.map((services, index) => (
-                        <div key={services.id}>
+                    {services.map((service, index) => (
+                        <div key={service.id}>
                             <Link
-                                href={services.href}
+                                href={service.href}
                                 className="flex items-center gap-4 py-4 group"
                             >
                                 <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0">
-                                    <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${services.image})` }}></div>
+                                    <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${service.image})` }}></div>
                                 </div>
                                 <span className="text-[30px] font-medium text-gray-900 group-hover:text-grey-600 transition-colors leading-none">
-                                    {services.name}
+                                    {service.name}
                                 </span>
 
                             </Link>
