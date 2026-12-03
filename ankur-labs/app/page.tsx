@@ -4,6 +4,8 @@ import Hero from "./components/Hero";
 import LogoCloud from "./components/LogoCloud";
 import AboutPreview from "./components/AboutPreview";
 import FeaturedWork from "./components/FeaturedWork";
+import PrimaryButton from "./components/ui/PrimaryButton";
+import OurServices from "./components/OurServices";
 
 export default function HomePage() {
   return (
@@ -17,7 +19,11 @@ export default function HomePage() {
       <AboutPreview/>
       <div className="p-3">
         <FeaturedWork/>
+        <div className="flex justify-center items-center mt-6">
+          <PrimaryButton label="Explore Our Work" url="#"/>
+        </div>
       </div>
+      <OurServices/>
     </main>
   )
 }
