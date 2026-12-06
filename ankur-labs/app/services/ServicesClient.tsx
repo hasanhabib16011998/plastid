@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
 import { ArrowUpRight } from "lucide-react";
 import PrimaryButton from "@/components/ui/PrimaryButton";
 
@@ -103,36 +102,8 @@ const servicePillars: ServicePillar[] = [
 ];
 
 export default function ServicesClient() {
-  const headerImageRef = useRef<HTMLSpanElement>(null);
   const deckRef = useRef<HTMLDivElement>(null);
   const cardWrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const imgBox = headerImageRef.current;
-    if (!imgBox) return;
-
-    const targetWidth = imgBox.offsetWidth;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        imgBox,
-        { width: 0, opacity: 0 },
-        {
-          width: targetWidth,
-          opacity: 1,
-          duration: 1.1,
-          ease: "power3.inOut",
-          delay: 0.45,
-        }
-      );
-      gsap.fromTo(
-        imgBox.querySelector("div"),
-        { scale: 1.4 },
-        { scale: 1, duration: 1.3, ease: "power3.out", delay: 0.45 }
-      );
-    });
-
-    return () => ctx.revert();
-  }, []);
 
   const showMintCursor = () => {
     document.dispatchEvent(
@@ -197,18 +168,8 @@ export default function ServicesClient() {
           {/* Main Split Header matching reference */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center text-[48px] sm:text-[64px] lg:text-[92px] font-medium tracking-tight leading-[0.98] text-grey-900 mb-5">
-                <span>Our</span>
-                <span
-                  ref={headerImageRef}
-                  className="inline-block w-14 h-12 sm:w-20 sm:h-16 lg:w-24 lg:h-20 rounded-xl overflow-hidden mx-3 sm:mx-4 shrink-0 align-middle"
-                >
-                  <div
-                    style={{ backgroundImage: "url('/services/header.webp')" }}
-                    className="w-full h-full bg-cover bg-center"
-                  />
-                </span>
-                <span>Services</span>
+              <div className="text-[48px] sm:text-[64px] lg:text-[92px] font-medium tracking-tight leading-[0.98] text-grey-900 mb-5">
+                Our Services
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.12] text-grey-900 max-w-2xl">

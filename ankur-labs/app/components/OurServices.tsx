@@ -63,17 +63,8 @@ export default function OurServices() {
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
                     <div className="w-full md:w-[2/3]">
-                        <h2 className="text-[50px] lg:text-[75px] font-medium tracking-tight leading-none flex items-center">
-                            Our
-                            <span className="inline-flex items-center">
-                                <span className="inline-block w-12 h-12 md:w-16 md:h-16 lg:w-18 lg:h-18 rounded-lg overflow-hidden mx-3">
-                                    <div
-                                        style={{ backgroundImage: "url(/services/header.webp)" }}
-                                        className="w-full h-full bg-cover bg-center" />
-
-                                </span>
-                                Services
-                            </span>
+                        <h2 className="text-[50px] lg:text-[75px] font-medium tracking-tight leading-none">
+                            Our Services
                         </h2>
                     </div>
 

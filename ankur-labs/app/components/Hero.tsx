@@ -23,7 +23,6 @@ const awardsImages = [
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
   const [randomImage, setRandomImage] = useState(heroImages[0]);
 
   useEffect(() => {
@@ -63,28 +62,6 @@ export default function Hero() {
             },
           );
         });
-      }
-
-      const betweenImage = imageRef.current;
-
-      if (betweenImage) {
-        const targetWidth = betweenImage.offsetWidth;
-
-        gsap.set(betweenImage, { width: 0, opacity: 0 });
-
-        gsap.to(betweenImage, {
-          width: targetWidth,
-          opacity: 1,
-          duration: 1.2,
-          ease: "power3.inOut",
-          delay: 1.2,
-        });
-
-        gsap.fromTo(
-          betweenImage.querySelector("div"),
-          { scale: 1.5 },
-          { scale: 1, duration: 1.5, ease: "power3.out", delay: 1.2 },
-        );
       }
     }, heroRef);
 
@@ -165,29 +142,9 @@ export default function Hero() {
           </div>
 
           <div className="title-line overflow-hidden pb-1">
-            <div className="flex items-center justify-center gap-3 md:gap-5">
-              <span className="inline-block">
-                <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
-                  {splitText("engineering")}
-                </span>
-              </span>
-
-              <div
-                ref={imageRef}
-                className="w-14 h-14 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-xl overflow-hidden shrink-0"
-              >
-                <div
-                  style={{ backgroundImage: `url('${randomImage}')` }}
-                  className="w-full h-full bg-cover bg-center"
-                />
-              </div>
-
-              <span className="inline-block">
-                <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
-                  {splitText("and")}
-                </span>
-              </span>
-            </div>
+            <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+              {splitText("engineering and")}
+            </span>
           </div>
 
           <div className="title-line overflow-hidden pb-2">
@@ -200,19 +157,7 @@ export default function Hero() {
         <div className="mb-2 block sm:hidden">
           <h1 className="text-white text-[36px] font-medium tracking-tight leading-[1.04] text-center">
             <span className="block">We bridge software</span>
-            <div className="w-full flex items-center justify-center gap-2 my-1">
-              <span>engineering</span>
-              <div className="relative h-10 aspect-square overflow-hidden rounded-lg shrink-0">
-                <Image
-                  src={randomImage}
-                  alt=""
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                />
-              </div>
-              <span>and</span>
-            </div>
+            <span className="block">engineering and</span>
             <span className="block">digital marketing</span>
           </h1>
         </div>

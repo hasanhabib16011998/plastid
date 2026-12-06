@@ -34,18 +34,7 @@ export default function AboutPreview() {
                             <h2 className="text-[44px] sm:text-[50px] lg:text-[72px] font-medium tracking-tight leading-[1.02] lg:mb-8">
                                 Modern Problems
                                 <br />
-                                Require Modern{" "}
-                                <span className="inline-flex items-center gap-3">
-                                    Solutions
-                                    <span className="inline-block w-12 h-12 md:w-16 md:h-16 rounded-lg overflow-hidden shrink-0">
-                                        <span
-                                            style={{
-                                                backgroundImage: "url('/services/pillar-03-rescue.jpg')"
-                                            }}
-                                            className="block w-full h-full bg-cover bg-center"
-                                        />
-                                    </span>
-                                </span>
+                                Require Modern Solutions
                             </h2>
 
                             <div className="hidden lg:flex flex-col md:flex-row gap-4">
