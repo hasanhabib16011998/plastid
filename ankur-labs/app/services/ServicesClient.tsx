@@ -70,7 +70,7 @@ const servicePillars: ServicePillar[] = [
   },
   {
     number: "04",
-    title: "Managed Cloud, DevOps & Payment Webhooks",
+    title: "Managed Cloud, DevOps & Payment Gateways",
     tag: "SPRINT OR MONTHLY RETAINER",
     headline: "24/7 Infrastructure Telemetry and Zero-Drop Checkouts.",
     overview:

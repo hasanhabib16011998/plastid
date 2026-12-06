@@ -13,12 +13,36 @@ interface Service {
 }
 
 const services: Service[] = [
-    { id: 1, name: "Digital PR", href: "#", image: "/work-images/work-1.jpg" },
-    { id: 2, name: "Organic Social & Content", href: "#", image: "/work-images/work-2.jpg" },
-    { id: 3, name: "Search & Growth Strategy", href: "#", image: "/work-images/work-4.jpg" },
-    { id: 4, name: "Content Experience", href: "#", image: "/work-images/work-3.jpg" },
-    { id: 5, name: "Data & Insights", href: "#", image: "/work-images/work-1.jpg" },
-    { id: 6, name: "Onsite SEO", href: "#", image: "/work-images/work-2.jpg" },
+    {
+        id: 1,
+        name: "Next.js Growth & AI-SEO Engine",
+        href: "/services/#pillar-01",
+        image: "/services/pillar-01-seo.jpg",
+    },
+    {
+        id: 2,
+        name: "Multi-Brand Headless Web Architecture",
+        href: "/services/#pillar-02",
+        image: "/services/pillar-02-headless.jpg",
+    },
+    {
+        id: 3,
+        name: "Vibe-Code to Production Rescue",
+        href: "/services/#pillar-03",
+        image: "/services/pillar-03-rescue.jpg",
+    },
+    {
+        id: 4,
+        name: "Managed Cloud, DevOps & Payment Gateways",
+        href: "/services/#pillar-04",
+        image: "/services/pillar-04-devops.jpg",
+    },
+    {
+        id: 5,
+        name: "Custom Enterprise Software & Modular Systems",
+        href: "/services/#pillar-05",
+        image: "/services/pillar-05-enterprise.jpg",
+    },
 ];
 
 export default function OurServices() {
@@ -76,16 +100,16 @@ export default function OurServices() {
                                 <div className="absolute inset-0 bg-gray-900/40"></div>
                             </div>
 
-                            {index < services.length - 2 && (
+                            {index < services.length - 1 && (
                                 <div className="absolute bottom-0 left-0 right-0 h-px bg-gray-400" />
                             )}
 
                             <div className="relative z-10 flex items-center gap-3">
-                                <div className={`overflow-hidden transition-all duration-500 ${hoveredId === service.id ? "w-10 opacity-100" : "w-0 opacity-0"}`}>
-                                    <ArrowUpRight color="white" className={`transition-transform duration-500 text-5xl ${hoveredId === service.id ? "translate-y-0" : "transition-y-full"}`} />
+                                <div className={`overflow-hidden shrink-0 transition-all duration-500 ${hoveredId === service.id ? "w-8 opacity-100" : "w-0 opacity-0"}`}>
+                                    <ArrowUpRight color="white" className={`transition-transform duration-500 w-7 h-7 ${hoveredId === service.id ? "translate-y-0" : "translate-y-full"}`} />
                                 </div>
 
-                                <span className={`text-lg md:text-[40px] font-medium transition-colors duration-300 ${hoveredId === service.id ? "text-white" : "text-gray-900 whitespace-nowrap"}`}>
+                                <span className={`text-xl md:text-2xl lg:text-[28px] leading-tight font-medium transition-colors duration-300 ${hoveredId === service.id ? "text-white" : "text-gray-900"}`}>
                                     {service.name}
                                 </span>
                             </div>
@@ -103,7 +127,7 @@ export default function OurServices() {
                                 <div className="w-16 h-16 rounded-lg overflow-hidden shrink-0">
                                     <div className="w-full h-full bg-cover bg-center" style={{ backgroundImage: `url(${service.image})` }}></div>
                                 </div>
-                                <span className="text-[30px] font-medium text-gray-900 group-hover:text-grey-600 transition-colors leading-none">
+                                <span className="text-2xl font-medium text-gray-900 group-hover:text-grey-600 transition-colors leading-tight">
                                     {service.name}
                                 </span>
 

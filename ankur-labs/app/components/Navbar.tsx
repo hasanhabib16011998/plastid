@@ -18,16 +18,13 @@ const navItems: NavItem[] = [
   {
     label: "Services",
     href: "/services/",
-    previewImage: "/work-images/work-1.jpg",
+    previewImage: "/services/pillar-01-seo.jpg",
     children: [
-      { label: "Search & Growth Strategy", href: "#", previewImage: "/work-images/work-2.jpg" },
-      { label: "Onsite SEO", href: "#", previewImage: "/work-images/work-3.jpg" },
-      { label: "Content Experience", href: "#", previewImage: "/work-images/work-1.jpg" },
-      { label: "B2B Marketing", href: "#", previewImage: "/work-images/work-4.jpg" },
-      { label: "Digital PR", href: "#", previewImage: "/work-images/work-3.jpg" },
-      { label: "Social Media & Campaigns", href: "#", previewImage: "/work-images/work-1.jpg" },
-      { label: "Data & Insights", href: "#", previewImage: "/work-images/work-4.jpg" },
-      { label: "Social SEO/Search", href: "#", previewImage: "/work-images/work-1.jpg" },
+      { label: "Next.js Growth & AI-SEO Engine", href: "/services/#pillar-01", previewImage: "/services/pillar-01-seo.jpg" },
+      { label: "Multi-Brand Headless Web Architecture", href: "/services/#pillar-02", previewImage: "/services/pillar-02-headless.jpg" },
+      { label: "Vibe-Code to Production Rescue", href: "/services/#pillar-03", previewImage: "/services/pillar-03-rescue.jpg" },
+      { label: "Managed Cloud, DevOps & Payment Gateways", href: "/services/#pillar-04", previewImage: "/services/pillar-04-devops.jpg" },
+      { label: "Custom Enterprise Software & Modular Systems", href: "/services/#pillar-05", previewImage: "/services/pillar-05-enterprise.jpg" },
     ],
   },
   {
@@ -276,7 +273,7 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
                             {item.label === "Services" ? "Core Services" : `Explore ${item.label}`}
                           </span>
 
-                          <div className={`grid ${item.children.length < 5 ? "grid-cols-1" : "grid-cols-2"} gap-x-12 gap-y-0.5`}>
+                          <div className={`grid ${item.children.length <= 5 ? "grid-cols-1" : "grid-cols-2"} gap-x-12 gap-y-1.5`}>
                             {item.children.map((child) => (
                               <Link
                                 key={child.label}
