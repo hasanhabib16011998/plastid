@@ -158,23 +158,23 @@ export default function Hero() {
         </div>
 
         <div ref={titleRef} className="mb-2 hidden sm:block text-center">
-          <div className="title-line overflow-hidden pb-2">
-            <h1 className="text-white text-5xl md:text-7xl lg:text-[120px] font-medium tracking-tight leading-[0.95] text-center">
-              {splitText("We Create")}
+          <div className="title-line overflow-hidden pb-1">
+            <h1 className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] text-center">
+              {splitText("We bridge software")}
             </h1>
           </div>
 
-          <div className="title-line overflow-hidden pb-2">
+          <div className="title-line overflow-hidden pb-1">
             <div className="flex items-center justify-center gap-3 md:gap-5">
-              <span className="word-category inline-block">
-                <span className="text-white text-5xl md:text-7xl lg:text-[120px] font-medium tracking-tight leading-[0.95] inline-block">
-                  {splitText("Category")}
+              <span className="inline-block">
+                <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+                  {splitText("engineering")}
                 </span>
               </span>
 
               <div
                 ref={imageRef}
-                className="w-16 h-16 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-xl overflow-hidden shrink-0"
+                className="w-14 h-14 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-xl overflow-hidden shrink-0"
               >
                 <div
                   style={{ backgroundImage: `url('${randomImage}')` }}
@@ -182,36 +182,43 @@ export default function Hero() {
                 />
               </div>
 
-              <span className="word-leaders inline-block">
-                <span className="text-white text-5xl md:text-7xl lg:text-[120px] font-medium tracking-tight leading-[0.95] inline-block">
-                  {splitText("Leaders")}
+              <span className="inline-block">
+                <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+                  {splitText("and")}
                 </span>
               </span>
             </div>
           </div>
+
+          <div className="title-line overflow-hidden pb-2">
+            <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+              {splitText("Digital Marketing")}
+            </span>
+          </div>
         </div>
 
         <div className="mb-2 block sm:hidden">
-          <h1 className="text-white text-[60px] font-medium tracking-tight leading-[0.95] text-center">
-            <span>We Create</span>
+          <h1 className="text-white text-[36px] font-medium tracking-tight leading-[1.04] text-center">
+            <span className="block">We bridge software</span>
             <div className="w-full flex items-center justify-center gap-2 my-1">
-              <span>Category</span>
-              <div className="relative h-14 aspect-square overflow-hidden rounded-lg">
+              <span>engineering</span>
+              <div className="relative h-10 aspect-square overflow-hidden rounded-lg shrink-0">
                 <Image
                   src={randomImage}
                   alt=""
                   fill
-                  sizes="56px"
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>
+              <span>and</span>
             </div>
-            <span>Leaders</span>
+            <span className="block">digital marketing</span>
           </h1>
         </div>
 
         <p className="text-white/90 text-lg md:text-2xl lg:text-[30px] mt-4 max-w-2xl mx-auto font-medium text-center">
-          on every searchable platform
+          best of both worlds
         </p>
       </div>
     </section>

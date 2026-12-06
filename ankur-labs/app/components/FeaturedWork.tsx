@@ -124,7 +124,7 @@ export default function FeaturedWork() {
                     ref={leftColumnRef}
                     className="hidden lg:flex flex-col w-1/2 h-full justify-center">
                     <div className="mb-8">
-                        <div className="text-white text-[22px] font-medium mb-2">Featured Work</div>
+                        <div className="text-white text-[22px] font-medium mb-2">Industries</div>
                     </div>
                     <div className="relative h-[45vh] overflow-hidden">
                         <div className="absolute top-0 left-0 w-full h-1/4 bg-linear-to-b from-black to-transparent z-20 pointer-events-none"></div>
