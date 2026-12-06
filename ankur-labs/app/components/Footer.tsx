@@ -104,7 +104,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Left: Newsletter & Social Pills */}
           <div className="lg:col-span-5 flex flex-col items-start">
-            <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-white mb-4">
+            <h2 className="font-display text-xl sm:text-2xl font-medium tracking-tight text-white mb-4">
               Stay updated with Ankur Labs news
             </h2>
 
@@ -182,39 +182,39 @@ export default function Footer() {
         {/* Giant Edge-to-Edge Brand Wordmark */}
         <div className="mt-16 sm:mt-24 lg:mt-28 mb-6 sm:mb-8 select-none">
           <svg
-            viewBox="0 0 1200 185"
+            viewBox="0 0 1200 170"
             className="w-full h-auto block fill-white"
             role="img"
             aria-label="Ankur Labs"
           >
             <text
               x="0"
-              y="162"
-              textLength="1128"
+              y="142"
+              textLength="1132"
               lengthAdjust="spacingAndGlyphs"
-              fontFamily="saans, sans-serif"
-              fontWeight="500"
-              fontSize="195"
-              letterSpacing="-6"
+              fontFamily="var(--font-michroma), sans-serif"
+              fontWeight="400"
+              fontSize="138"
+              letterSpacing="-2"
             >
               Ankur Labs
             </text>
-            <g transform="translate(1148, 36)">
+            <g transform="translate(1150, 26)">
               <circle
                 cx="22"
                 cy="22"
                 r="19"
                 fill="none"
                 stroke="white"
-                strokeWidth="4"
+                strokeWidth="3.5"
               />
               <text
                 x="22"
-                y="30"
+                y="29"
                 textAnchor="middle"
-                fontFamily="saans, sans-serif"
-                fontWeight="600"
-                fontSize="24"
+                fontFamily="var(--font-michroma), sans-serif"
+                fontWeight="400"
+                fontSize="20"
                 fill="white"
               >
                 R

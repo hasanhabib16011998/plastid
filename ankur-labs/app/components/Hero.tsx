@@ -136,33 +136,33 @@ export default function Hero() {
 
         <div ref={titleRef} className="mb-2 hidden sm:block text-center">
           <div className="title-line overflow-hidden pb-1">
-            <h1 className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] text-center">
+            <h1 className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] text-center">
               {splitText("We bridge software")}
             </h1>
           </div>
 
           <div className="title-line overflow-hidden pb-1">
-            <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+            <span className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] inline-block">
               {splitText("engineering and")}
             </span>
           </div>
 
           <div className="title-line overflow-hidden pb-2">
-            <span className="text-white text-4xl md:text-6xl lg:text-[84px] xl:text-[98px] font-medium tracking-tight leading-[0.98] inline-block">
+            <span className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] inline-block">
               {splitText("Digital Marketing")}
             </span>
           </div>
         </div>
 
         <div className="mb-2 block sm:hidden">
-          <h1 className="text-white text-[36px] font-medium tracking-tight leading-[1.04] text-center">
+          <h1 className="font-heading text-white text-[26px] font-normal tracking-tight leading-[1.2] text-center">
             <span className="block">We bridge software</span>
             <span className="block">engineering and</span>
             <span className="block">digital marketing</span>
           </h1>
         </div>
 
-        <p className="text-white/90 text-lg md:text-2xl lg:text-[30px] mt-4 max-w-2xl mx-auto font-medium text-center">
+        <p className="font-display text-white/90 text-lg md:text-2xl lg:text-[30px] mt-4 max-w-2xl mx-auto font-medium text-center">
           best of both worlds
         </p>
       </div>

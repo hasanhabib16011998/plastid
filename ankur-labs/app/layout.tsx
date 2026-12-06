@@ -1,6 +1,20 @@
 import type { Metadata } from "next";
+import { Elms_Sans, Michroma } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
+
+const elmsSans = Elms_Sans({
+  subsets: ["latin"],
+  variable: "--font-elms-sans",
+  display: "swap",
+});
+
+const michroma = Michroma({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-michroma",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Ankur Labs | Your Trusted Partner In Growing Your Business",
@@ -14,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="no-js h-full antialiased">
+    <html lang="en" className={`${elmsSans.variable} ${michroma.variable} no-js h-full antialiased`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

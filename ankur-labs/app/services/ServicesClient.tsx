@@ -168,11 +168,11 @@ export default function ServicesClient() {
           {/* Main Split Header matching reference */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7">
-              <div className="text-[48px] sm:text-[64px] lg:text-[92px] font-medium tracking-tight leading-[0.98] text-grey-900 mb-5">
+              <div className="font-heading text-[40px] sm:text-[56px] lg:text-[74px] font-normal tracking-tight leading-[1.08] text-grey-900 mb-5">
                 Our Services
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.12] text-grey-900 max-w-2xl">
+              <h1 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.12] text-grey-900 max-w-2xl">
                 Engineering Systems Built for Uptime, Speed, and Attribution.
               </h1>
             </div>
@@ -242,7 +242,7 @@ export default function ServicesClient() {
                             <span className="text-xs sm:text-sm font-mono font-semibold text-grey-500 shrink-0">
                               {pillar.number}
                             </span>
-                            <h2 className="text-2xl sm:text-3xl lg:text-[36px] font-medium tracking-tight leading-[1.08] text-grey-900">
+                            <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-medium tracking-tight leading-[1.08] text-grey-900">
                               {pillar.title}
                             </h2>
                           </div>
