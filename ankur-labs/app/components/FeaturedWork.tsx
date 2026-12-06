@@ -59,6 +59,7 @@ export default function FeaturedWork() {
         const pinConfig = {
             start: "top 12px",
             pin: true,
+            anticipatePin: 1,
             scrub: 1,
             invalidateOnRefresh: true,
         };
@@ -109,7 +110,7 @@ export default function FeaturedWork() {
         <section
             ref={containerRef}
             id='featured-work'
-            className="relative bg-black w-full h-[calc(100vh-24px)] overflow-hidden rounded-4xl lg:rounded-[3rem]">
+            className="relative bg-black w-full h-[calc(100svh-24px)] lg:h-[calc(100vh-24px)] overflow-hidden rounded-4xl lg:rounded-[3rem]">
             <div
                 ref={cursorRef}
                 className={`fixed top-0 w-48 h-48 bg-white rounded-full z-100 pointer-events-none hidden lg:flex items-center justify-center text-black mix-blend-difference transition-opacity duration-300 ${hoveredIndex !== null ? "opacity-100 scale-100" : "opacity-0 scale-50"}`}

@@ -78,29 +78,35 @@ export default function Navbar() {
   const hoverBgRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const previousScrollYRef = useRef(0);
 
   useEffect(() => {
+    previousScrollYRef.current = window.scrollY;
+
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const previousScrollY = (handleScroll as any).previousScrollY || 0;
+      const scrollY = Math.max(0, window.scrollY);
+      const previousScrollY = previousScrollYRef.current;
+      const delta = scrollY - previousScrollY;
 
       setIsAtTop(scrollY < 20);
       setHideAnnouncement(scrollY > 20);
 
       if (scrollY > 100) {
-        if (scrollY > previousScrollY) {
+        if (delta > 5) {
           setHideHeader(true);
-        } else {
+          previousScrollYRef.current = scrollY;
+        } else if (delta < -5) {
           setHideHeader(false);
+          previousScrollYRef.current = scrollY;
         }
       } else {
         setHideHeader(false);
+        previousScrollYRef.current = scrollY;
       }
-
-      (handleScroll as any).previousScrollY = scrollY;
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -216,7 +222,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`w-full fixed top-0 left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full" : ""} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "pt-20" : "pt-2.5"}`}
+        className={`w-full fixed top-0 left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "pt-20" : "pt-2.5"}`}
         onMouseLeave={handleNavLeave}
       >
         <div className={`absolute inset-0 transition-all duration-500 ${isAtTop ? "bg-transparent" : "bg-white/70 backdrop-blur-sm lg:mx-4 z-90"} ${hideAnnouncement || !isAtTop ? "lg:rounded-full lg:top-2.5" : "lg:top-2.5"}`} />
