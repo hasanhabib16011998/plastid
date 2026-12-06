@@ -7,18 +7,22 @@ import { useEffect, useRef, useState } from 'react';
 gsap.registerPlugin(ScrollTrigger);
 
 const works = [
-    { id: 1, name: "SIXT", title: "An extra 3m clicks regionally through SEO", image: "/work-images/work-1.jpg", badge: "Car Rental", timeline: "2023-2025", bg: "bg-teal-400" },
-    { id: 2, name: "Dojo - B2B", title: "A B2B success story for Dojo card machines", image: "/work-images/work-2.jpg", badge: "Card Machines", timeline: "2021-2025", bg: "bg-purple-400" },
-    { id: 3, name: "Magnet Trade - B2B", title: "A full service SEO success story 170%+ increase", image: "/work-images/work-3.jpg", badge: "SEO", timeline: "2025-2026", bg: "bg-orange-400" },
-    { id: 4, name: "Financial Services", title: "B2B Marketing", image: "/work-images/work-4.jpg", badge: "Finance", timeline: "2022-2023", bg: "bg-pink-400" },
-    { id: 5, name: "Global Fashion Brand", title: "SEO & Digital PR", image: "/work-images/work-1.jpg", badge: "Fashion", timeline: "2024-2025", bg: "bg-blue-400" },
-    { id: 6, name: "Tech Startup Scale-up", title: "Content & Growth Strategy", image: "/work-images/work-2.jpg", badge: "Technology", timeline: "2023-2024", bg: "bg-teal-400" },
-    { id: 7, name: "Travel & Hospitality", title: "Digital PR Campaign", image: "/work-images/work-3.jpg", badge: "Travel", timeline: "2025-2026", bg: "bg-orange-400" },
-    { id: 8, name: "Financial Services", title: "B2B Marketing", image: "/work-images/work-4.jpg", badge: "Finance", timeline: "2022-2023", bg: "bg-pink-400" },
-    { id: 9, name: "Global Fashion Brand", title: "SEO & Digital PR", image: "/work-images/work-1.jpg", badge: "Fashion", timeline: "2024-2025", bg: "bg-blue-400" },
-    { id: 10, name: "Tech Startup Scale-up", title: "Content & Growth Strategy", image: "/work-images/work-2.jpg", badge: "Technology", timeline: "2023-2024", bg: "bg-teal-400" },
-    { id: 11, name: "Travel & Hospitality", title: "An extra 3m clicks regionally through SEO", image: "/work-images/work-3.jpg", badge: "Travel", timeline: "2025-2026", bg: "bg-orange-400" },
-    { id: 12, name: "Financial Services", title: "A B2B success story for Dojo card machines", image: "/work-images/work-4.jpg", badge: "Finance", timeline: "2022-2023", bg: "bg-pink-400" },
+    { id: 1, name: "E-Commerce & Retail", title: "Sub-second storefronts & zero-drop checkouts", image: "/industries/industry-01.jpg", badge: "D2C & Retail", timeline: "01", bg: "bg-mint" },
+    { id: 2, name: "SaaS & Tech Startups", title: "Production hardening & scalable cloud architecture", image: "/industries/industry-02.jpg", badge: "SaaS & Product", timeline: "02", bg: "bg-teal-300" },
+    { id: 3, name: "Digital & Creative Agencies", title: "Silent backend, tracking & DevOps execution", image: "/industries/industry-03.jpg", badge: "Agency Partner", timeline: "03", bg: "bg-purple-300" },
+    { id: 4, name: "Real Estate & Property Development", title: "High-speed property portals & lead attribution", image: "/industries/industry-04.jpg", badge: "PropTech", timeline: "04", bg: "bg-orange-300" },
+    { id: 5, name: "Construction & Engineering", title: "Project operations & procurement dashboards", image: "/industries/industry-05.jpg", badge: "Engineering", timeline: "05", bg: "bg-blue-300" },
+    { id: 6, name: "Interior Design & Architecture", title: "Editorial headless sites with instant CDN media", image: "/hero-images/hero-2.webp", badge: "Architecture", timeline: "06", bg: "bg-pink-300" },
+    { id: 7, name: "Healthcare & Clinics", title: "Secure patient booking & compliant web systems", image: "/work-images/work-2.jpg", badge: "HealthTech", timeline: "07", bg: "bg-mint" },
+    { id: 8, name: "Manufacturing & Supply Chain", title: "Inventory, ERP & production telemetry platforms", image: "/services/pillar-04-devops.jpg", badge: "Supply Chain", timeline: "08", bg: "bg-teal-300" },
+    { id: 9, name: "Logistics & Fleet Operations", title: "Real-time fleet tracking & dispatch portals", image: "/hero-images/hero-3.webp", badge: "Logistics", timeline: "09", bg: "bg-orange-300" },
+    { id: 10, name: "Education & EdTech", title: "High-concurrency learning & enrollment platforms", image: "/services/pillar-02-headless.jpg", badge: "EdTech", timeline: "10", bg: "bg-purple-300" },
+    { id: 11, name: "Media, Publishing & Content Platforms", title: "Multi-brand headless CMS & AI-SEO discovery", image: "/work-images/work-3.jpg", badge: "Publishing", timeline: "11", bg: "bg-blue-300" },
+    { id: 12, name: "Fintech & Digital Payments", title: "Idempotent payment webhooks & real-time alerts", image: "/services/pillar-01-seo.jpg", badge: "Fintech", timeline: "12", bg: "bg-mint" },
+    { id: 13, name: "Hospitality & Travel", title: "Direct booking engines & server-side attribution", image: "/work-images/work-1.jpg", badge: "Hospitality", timeline: "13", bg: "bg-pink-300" },
+    { id: 14, name: "Consumer Goods & Lifestyle Brands", title: "Multi-brand D2C ecosystems at lower cloud cost", image: "/work-images/work-4.jpg", badge: "Lifestyle", timeline: "14", bg: "bg-orange-300" },
+    { id: 15, name: "IoT & Smart Hardware", title: "MQTT telemetry pipelines & live hardware dashboards", image: "/services/pillar-03-rescue.jpg", badge: "IoT & Hardware", timeline: "15", bg: "bg-teal-300" },
+    { id: 16, name: "Professional & B2B Services", title: "Custom client portals, billing & AI search visibility", image: "/services/pillar-05-enterprise.jpg", badge: "B2B Services", timeline: "16", bg: "bg-purple-300" },
 ];
 
 export default function FeaturedWork() {
@@ -130,15 +134,15 @@ export default function FeaturedWork() {
                         <div className="absolute top-0 left-0 w-full h-1/4 bg-linear-to-b from-black to-transparent z-20 pointer-events-none"></div>
                         <div className="absolute bottom-0 left-0 w-full h-1/4 bg-linear-to-t from-black to-transparent z-20 pointer-events-none"></div>
 
-                        <div ref={namesRef} className="flex flex-col py-[12vh]">
+                        <div ref={namesRef} className="flex flex-col gap-4 py-[12vh]">
                             {works.map((work, index) => (
                                 <div
                                     key={`${work.id}-${index}`}
-                                    className={`flex items-center gap-4 transition-all duration-500 transform text-white ${hoveredIndex === index ? "translate-x-2" : ""}`}>
-                                    <h3 className='text-3xl lg:text-[75px] font-semibold leading-none cursor-default'>
+                                    className={`flex items-baseline gap-4 transition-all duration-500 transform text-white ${hoveredIndex === index ? "translate-x-2" : ""}`}>
+                                    <h3 className='text-2xl lg:text-[40px] xl:text-[48px] font-semibold leading-[1.08] cursor-default'>
                                         {work.name}
                                     </h3>
-                                    <span className="text-base font-mono">[{work.timeline}]</span>
+                                    <span className="text-sm font-mono text-white/60 shrink-0">[{work.timeline}]</span>
                                 </div>
                             ))}
                         </div>
@@ -168,7 +172,7 @@ export default function FeaturedWork() {
                                     }}
                                 >
                                     <div className={`transition-opacity duration-300 delay-150 ${hoveredIndex === index ? "opacity-100" : "opacity-0"}`}>
-                                        <h4 className="text-5xl font-medium text-black leading-none">{work.title}</h4>
+                                        <h4 className="text-3xl xl:text-4xl font-medium text-black leading-tight">{work.title}</h4>
                                     </div>
                                     <div className={`mt-auto flex justify-end transition-opacity duration-300 delay-150 ${hoveredIndex === index ? "opacity-100" : "opacity-0"}`}>
                                         <span className="px-6 py-2 bg-white/20 rounded-full text-lg font-medium text-black tracking-tighter flex gap-2 items-center">
@@ -185,7 +189,7 @@ export default function FeaturedWork() {
                     <div ref={mobileCardsRef} className="flex flex-col gap-4 pb-20 pt-10">
                         <div className="lg:hidden">
                             <h2 className="text-white text-[20px] font-medium">
-                                Featured Work
+                                Industries
                             </h2>
                         </div>
                         {works.map((work) => (
