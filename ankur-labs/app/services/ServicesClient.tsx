@@ -33,7 +33,7 @@ const servicePillars: ServicePillar[] = [
       "Native Next.js App Router dynamic sitemap.ts, robots.ts, and structured JSON-LD schema.",
       "Official llms.txt specification file so ChatGPT, Perplexity, and Gemini index and cite your business accurately.",
     ],
-    image: "/work-images/work-1.jpg",
+    image: "/services/pillar-01-seo.jpg",
     imageAlt: "Next.js Growth and AI-SEO Engine",
   },
   {
@@ -49,7 +49,7 @@ const servicePillars: ServicePillar[] = [
       "PostgreSQL database architecture with role-based access control (RBAC).",
       "Automated media offloading to AWS S3 or Cloudflare R2 so high-resolution assets load globally via CDN without filling your server disk.",
     ],
-    image: "/work-images/work-2.jpg",
+    image: "/services/pillar-02-headless.jpg",
     imageAlt: "Multi-Brand Headless Web Architecture",
   },
   {
@@ -65,7 +65,7 @@ const servicePillars: ServicePillar[] = [
       "Performance layer: Redis caching (including semantic caching for AI API cost reduction) and Cloudflare CDN integration.",
       "Production deployment: Docker containerization with strict memory caps, SSL configuration, and zero-downtime CI/CD pipelines.",
     ],
-    image: "/work-images/work-3.jpg",
+    image: "/services/pillar-03-rescue.jpg",
     imageAlt: "Vibe-Code to Production Rescue",
   },
   {
@@ -82,7 +82,7 @@ const servicePillars: ServicePillar[] = [
       "Automated daily encrypted PostgreSQL backups (pg_dump) streamed to AWS S3 or Cloudflare R2.",
       "24/7 Prometheus and Grafana uptime and resource monitoring dashboards, SSL renewals, and monthly security patching.",
     ],
-    image: "/work-images/work-4.jpg",
+    image: "/services/pillar-04-devops.jpg",
     imageAlt: "Managed Cloud, DevOps and Payment Webhooks",
   },
   {
@@ -97,7 +97,7 @@ const servicePillars: ServicePillar[] = [
       "Custom inventory management, procurement, billing, and employee operations dashboards.",
       "Industrial IoT telemetry pipelines, MQTT message broker architectures, and real-time hardware monitoring dashboards.",
     ],
-    image: "/hero-images/hero-2.webp",
+    image: "/services/pillar-05-enterprise.jpg",
     imageAlt: "Custom Enterprise Software and Modular Systems",
   },
 ];
