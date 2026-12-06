@@ -1,18 +1,35 @@
 import { useId } from "react";
 import type { SVGProps } from "react";
 
+type LogoVariant = "current" | "light" | "dark" | "mint";
+
+const variantClasses: Record<LogoVariant, string> = {
+  current: "",
+  light: "text-white",
+  dark: "text-grey-900",
+  mint: "text-mint",
+};
+
+interface LogoProps extends SVGProps<SVGSVGElement> {
+  variant?: LogoVariant;
+}
+
 export default function Logo({
+  variant = "current",
   className = "w-full h-auto",
   ...props
-}: SVGProps<SVGSVGElement>) {
+}: LogoProps) {
   const maskId = useId();
+  const combinedClassName = [variantClasses[variant], className]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <svg
       viewBox="44 34 446 180"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={className}
+      className={combinedClassName}
       aria-hidden="true"
       {...props}
     >

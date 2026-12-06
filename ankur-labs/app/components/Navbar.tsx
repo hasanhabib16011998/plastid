@@ -219,18 +219,18 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
       </div>
 
       <div
-        className={`w-full fixed top-0 left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "pt-20" : "pt-2.5"}`}
+        className={`w-full fixed left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "top-12 lg:top-14 pt-0" : "top-0 pt-2.5"}`}
         onMouseLeave={handleNavLeave}
       >
         <div className={`absolute inset-0 transition-all duration-500 ${isAtTop ? "bg-transparent" : "bg-white/70 backdrop-blur-sm lg:mx-4 z-90"} ${hideAnnouncement || !isAtTop ? "lg:rounded-full lg:top-2.5" : "lg:top-2.5"}`} />
 
-        <div className={`relative w-full flex items-center justify-between px-4 lg:px-6 transition-opacity duration-300 ${mobileMenu ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+        <div className={`relative w-full flex items-center justify-between px-5 lg:px-8 transition-opacity duration-300 ${mobileMenu ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
           <Link
             href="/"
             aria-label="Ankur Labs"
-            className="w-32 inline-flex md:w-40 z-100 text-black"
+            className="w-24 sm:w-28 lg:w-32 inline-flex items-center z-100 transition-colors duration-300"
           >
-            <Logo />
+            <Logo variant={isAtTop && !lightSurface ? "light" : "dark"} />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-x-1 nav-items-container relative">
@@ -344,7 +344,7 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
               setMobileMenu(!mobileMenu);
               setExpandedMobileItem(null);
             }}
-            className="lg:hidden inline-flex items-center justify-center w-12 h-8 text-grey-900 z-100 cursor-pointer"
+            className={`lg:hidden inline-flex items-center justify-center w-12 h-8 z-100 cursor-pointer transition-colors duration-300 ${isAtTop && !lightSurface ? "text-white" : "text-grey-900"}`}
             aria-label="Toggle menu"
             aria-expanded={mobileMenu}
           >
