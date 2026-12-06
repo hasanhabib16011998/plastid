@@ -243,6 +243,7 @@ export default function ServicesClient() {
             return (
               <div
                 key={pillar.number}
+                id={`pillar-${pillar.number}`}
                 ref={(el) => {
                   cardWrapperRefs.current[index] = el;
                 }}

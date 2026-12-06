@@ -6,6 +6,7 @@ import AboutPreview from "./components/AboutPreview";
 import FeaturedWork from "./components/FeaturedWork";
 import PrimaryButton from "./components/ui/PrimaryButton";
 import OurServices from "./components/OurServices";
+import Footer from "./components/Footer";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
         </div>
       </div>
       <OurServices/>
+      <Footer/>
     </main>
   )
 }

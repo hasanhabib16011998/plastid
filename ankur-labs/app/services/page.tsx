@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageReveal from "@/components/PageReveal";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import ServicesClient from "./ServicesClient";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function ServicesPage() {
       <PageReveal />
       <Navbar lightSurface />
       <ServicesClient />
+      <Footer />
     </main>
   );
 }
