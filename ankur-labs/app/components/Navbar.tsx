@@ -36,30 +36,14 @@ const navItems: NavItem[] = [
     ],
   },
   {
-    label: "International",
-    href: "/international/",
-    previewImage: "/work-images/work-2.jpg",
-    children: [
-      { label: "US Digital PR", href: "#", previewImage: "/work-images/work-2.jpg" },
-      { label: "Spain Digital PR", href: "#", previewImage: "/work-images/work-1.jpg" },
-      { label: "Germany Digital PR", href: "#", previewImage: "/work-images/work-3.jpg" },
-      { label: "Netherlands Digital PR", href: "#", previewImage: "/work-images/work-4.jpg" },
-    ],
-  },
-  {
     label: "About",
     href: "/about/",
     previewImage: "/work-images/work-1.jpg",
     children: [
       { label: "About Us", href: "#", previewImage: "/work-images/work-2.jpg" },
-      { label: "Meet The Risers", href: "#", previewImage: "/work-images/work-1.jpg" },
-      { label: "Culture", href: "#", previewImage: "/work-images/work-4.jpg" },
       { label: "Testimonials", href: "#", previewImage: "/work-images/work-3.jpg" },
     ],
   },
-  { label: "Work", href: "/work/" },
-  { label: "Careers", href: "/careers/" },
-  { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ]
 
