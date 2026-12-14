@@ -68,7 +68,6 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
   const [activeSubmenu, setActiveSubmenu] = useState<string | null>(null);
   const [hoveredSubItem, setHoveredSubItem] = useState<NavItem | null>(null);
   const [hideHeader, setHideHeader] = useState(false);
-  const [hideAnnouncement, setHideAnnouncement] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>(null);
 
@@ -86,7 +85,6 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
       const delta = scrollY - previousScrollY;
 
       setIsAtTop(scrollY < 20);
-      setHideAnnouncement(scrollY > 20);
 
       if (scrollY > 100) {
         if (delta > 5) {
@@ -198,31 +196,10 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
   return (
     <>
       <div
-        className={`pt-2.5 px-2.5 w-full transition-all duration-500 ${mobileMenu ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"} ${hideAnnouncement ? "h-0 overflow-hidden py-0" : ""}`}
-      >
-        <Link
-          href="/multi-channel-search-report-2026/"
-          className="group flex justify-center z-60 relative items-center text-xs w-full py-2 px-5 text-balance text-center tracking-tight leading-none font-semibold rounded-2xl transition transition-rounded lg:text-sm text-grey-900 bg-mint"
-        >
-          <span className="block mt-0.5 lg:hidden">
-            🚨 The Category Leaderboard - Live Now
-          </span>
-          <span className="relative overflow-hidden mt-0.5 hidden lg:block">
-            <span className="transition inline-block pointer-fine:group-hover:-translate-y-6">
-              🚨 The Category Leaderboard - Live Now
-            </span>
-            <span className="transition absolute top-0 left-0 translate-y-6 pointer-fine:group-hover:translate-y-0">
-              🚨 The Category Leaderboard - Live Now
-            </span>
-          </span>
-        </Link>
-      </div>
-
-      <div
-        className={`w-full fixed left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "top-12 lg:top-14 pt-0" : "top-0 pt-2.5"}`}
+        className={`w-full fixed left-0 z-50 flex transition-all duration-700 h-18 lg:h-20 ${hideHeader ? "-translate-y-full opacity-0 pointer-events-none" : "translate-y-0 opacity-100"} ${mobileMenu ? "bg-transparent" : ""} px-[0.62rem] ${isAtTop ? "top-3 lg:top-4 pt-0" : "top-0 pt-2.5"}`}
         onMouseLeave={handleNavLeave}
       >
-        <div className={`absolute inset-0 transition-all duration-500 ${isAtTop ? "bg-transparent" : "bg-white/70 backdrop-blur-sm lg:mx-4 z-90"} ${hideAnnouncement || !isAtTop ? "lg:rounded-full lg:top-2.5" : "lg:top-2.5"}`} />
+        <div className={`absolute inset-0 transition-all duration-500 ${isAtTop ? "bg-transparent" : "bg-white/70 backdrop-blur-sm lg:mx-4 z-90"} lg:rounded-full lg:top-2.5`} />
 
         <div className={`relative w-full flex items-center justify-between px-5 lg:px-8 transition-opacity duration-300 ${mobileMenu ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
           <Link
@@ -264,7 +241,7 @@ export default function Navbar({ lightSurface = false }: { lightSurface?: boolea
                         onClick={handleSubmenuLeave}
                       ></div>
                       <div
-                        className={`absolute ${isAtTop ? "top-20 lg:top-30" : "top-20 lg:top-24"} left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-2xl p-6 pointer-events-auto flex gap-6 overflow-hidden w-max items-center`}
+                        className="absolute top-20 lg:top-24 left-1/2 -translate-x-1/2 bg-white rounded-2xl shadow-2xl p-6 pointer-events-auto flex gap-6 overflow-hidden w-max items-center"
                         onMouseEnter={() => handleSubmenuEnter(item)}
                         onMouseLeave={handleSubmenuLeave}
                       >

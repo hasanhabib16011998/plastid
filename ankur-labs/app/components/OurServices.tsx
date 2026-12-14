@@ -63,7 +63,7 @@ export default function OurServices() {
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
                     <div className="w-full md:w-[2/3]">
-                        <h2 className="text-[50px] lg:text-[75px] font-medium tracking-tight leading-none">
+                        <h2 className="text-[26px] sm:text-4xl lg:text-[50px] font-normal tracking-tight leading-[1.15]">
                             Our Services
                         </h2>
                     </div>

@@ -168,11 +168,11 @@ export default function ServicesClient() {
           {/* Main Split Header matching reference */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <div className="lg:col-span-7">
-              <div className="font-heading text-[40px] sm:text-[56px] lg:text-[74px] font-normal tracking-tight leading-[1.08] text-grey-900 mb-5">
+              <div className="font-heading text-[26px] sm:text-4xl lg:text-[54px] font-normal tracking-tight leading-[1.15] text-grey-900 mb-4">
                 Our Services
               </div>
 
-              <h1 className="font-display text-2xl sm:text-3xl lg:text-[38px] font-medium tracking-tight leading-[1.12] text-grey-900 max-w-2xl">
+              <h1 className="font-display text-xl sm:text-2xl lg:text-[32px] font-medium tracking-tight leading-[1.18] text-grey-900 max-w-2xl">
                 Engineering Systems Built for Uptime, Speed, and Attribution.
               </h1>
             </div>
@@ -242,7 +242,7 @@ export default function ServicesClient() {
                             <span className="text-xs sm:text-sm font-mono font-semibold text-grey-500 shrink-0">
                               {pillar.number}
                             </span>
-                            <h2 className="font-display text-2xl sm:text-3xl lg:text-[36px] font-medium tracking-tight leading-[1.08] text-grey-900">
+                            <h2 className="font-display text-xl sm:text-2xl lg:text-[32px] font-medium tracking-tight leading-[1.12] text-grey-900">
                               {pillar.title}
                             </h2>
                           </div>
@@ -319,7 +319,7 @@ export default function ServicesClient() {
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-mint mb-3">
               READY TO SHIP
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.08]">
+            <h2 className="text-xl sm:text-2xl lg:text-[34px] font-normal tracking-tight leading-[1.22]">
               Need a 48-hour sprint or a dedicated engineering partner?
             </h2>
           </div>

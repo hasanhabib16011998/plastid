@@ -7,6 +7,7 @@ const elmsSans = Elms_Sans({
   subsets: ["latin"],
   variable: "--font-elms-sans",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const michroma = Michroma({

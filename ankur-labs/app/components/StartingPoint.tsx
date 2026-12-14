@@ -169,7 +169,7 @@ export default function StartingPoint() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 lg:mb-14"
         >
           <div className="lg:col-span-7">
-            <h2 className="text-4xl sm:text-5xl lg:text-[58px] font-medium tracking-tight leading-[1.04] text-grey-900">
+            <h2 className="text-[22px] sm:text-3xl lg:text-[40px] font-normal tracking-tight leading-[1.2] text-grey-900">
               Where are you starting from?
             </h2>
           </div>
@@ -225,7 +225,7 @@ export default function StartingPoint() {
                   </span>
                 </div>
 
-                <h3 className="text-[28px] sm:text-[32px] tracking-tight leading-[1.12] text-grey-900 mb-3">
+                <h3 className="text-2xl sm:text-[28px] tracking-tight leading-[1.15] text-grey-900 mb-3">
                   <span className="font-normal text-grey-700">
                     {card.headlineLight}{" "}
                   </span>

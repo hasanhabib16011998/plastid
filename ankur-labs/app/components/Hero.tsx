@@ -85,7 +85,7 @@ export default function Hero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full h-[calc(100dvh-64px)] overflow-hidden rounded-3xl mt-2"
+      className="relative w-full h-[calc(100dvh-24px)] overflow-hidden rounded-3xl mt-3"
     >
       <div className="hero-bg absolute inset-0 z-0 transition transform">
         <div
@@ -136,26 +136,26 @@ export default function Hero() {
 
         <div ref={titleRef} className="mb-2 hidden sm:block text-center">
           <div className="title-line overflow-hidden pb-1">
-            <h1 className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] text-center">
+            <h1 className="font-heading text-white text-2xl md:text-4xl lg:text-[50px] xl:text-[60px] font-normal tracking-tight leading-[1.2] text-center">
               {splitText("We bridge software")}
             </h1>
           </div>
 
           <div className="title-line overflow-hidden pb-1">
-            <span className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] inline-block">
+            <span className="font-heading text-white text-2xl md:text-4xl lg:text-[50px] xl:text-[60px] font-normal tracking-tight leading-[1.2] inline-block">
               {splitText("engineering and")}
             </span>
           </div>
 
           <div className="title-line overflow-hidden pb-2">
-            <span className="font-heading text-white text-3xl md:text-5xl lg:text-[62px] xl:text-[74px] font-normal tracking-tight leading-[1.14] inline-block">
+            <span className="font-heading text-white text-2xl md:text-4xl lg:text-[50px] xl:text-[60px] font-normal tracking-tight leading-[1.2] inline-block">
               {splitText("Digital Marketing")}
             </span>
           </div>
         </div>
 
         <div className="mb-2 block sm:hidden">
-          <h1 className="font-heading text-white text-[26px] font-normal tracking-tight leading-[1.2] text-center">
+          <h1 className="font-heading text-white text-[20px] font-normal tracking-tight leading-[1.3] text-center">
             <span className="block">We bridge software</span>
             <span className="block">engineering and</span>
             <span className="block">digital marketing</span>

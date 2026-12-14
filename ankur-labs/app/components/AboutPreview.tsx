@@ -31,7 +31,7 @@ export default function AboutPreview() {
 
                     <div className="w-full lg:w-1/2">
                         <div className="relative">
-                            <h2 className="text-[44px] sm:text-[50px] lg:text-[72px] font-medium tracking-tight leading-[1.02] lg:mb-8">
+                            <h2 className="text-[22px] sm:text-3xl lg:text-[44px] xl:text-[50px] font-normal tracking-tight leading-[1.2] lg:mb-8">
                                 Modern Problems
                                 <br />
                                 Require Modern Solutions

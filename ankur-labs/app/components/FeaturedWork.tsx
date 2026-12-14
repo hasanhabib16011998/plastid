@@ -139,7 +139,7 @@ export default function FeaturedWork() {
                                 <div
                                     key={`${work.id}-${index}`}
                                     className={`flex items-baseline gap-4 transition-all duration-500 transform text-white ${hoveredIndex === index ? "translate-x-2" : ""}`}>
-                                    <h3 className='text-2xl lg:text-[40px] xl:text-[48px] font-semibold leading-[1.08] cursor-default'>
+                                    <h3 className='text-2xl lg:text-[34px] xl:text-[42px] font-semibold leading-[1.1] cursor-default'>
                                         {work.name}
                                     </h3>
                                     <span className="text-sm font-mono text-white/60 shrink-0">[{work.timeline}]</span>
@@ -210,7 +210,7 @@ export default function FeaturedWork() {
                                         <p className="text-base font-mono">
                                             [{work.timeline}]
                                         </p>
-                                        <h3 className="text-3xl font-semibold leading-tight tracking">
+                                        <h3 className="text-2xl font-semibold leading-tight tracking">
                                             {work.name}
                                         </h3>
                                     </div>
