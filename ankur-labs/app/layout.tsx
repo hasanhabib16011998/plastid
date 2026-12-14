@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Elms_Sans, Michroma } from "next/font/google";
+import { Michroma, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ClientLayout from "@/components/ClientLayout";
 
-const elmsSans = Elms_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-elms-sans",
+  variable: "--font-plus-jakarta-sans",
   display: "swap",
-  adjustFontFallback: false,
 });
 
 const michroma = Michroma({
@@ -29,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${elmsSans.variable} ${michroma.variable} no-js h-full antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${michroma.variable} no-js h-full antialiased`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

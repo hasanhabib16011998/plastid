@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-elms-sans), "saans", sans-serif;
-  --font-display: "saans", var(--font-elms-sans), sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), "saans", sans-serif;
+  --font-display: "saans", var(--font-plus-jakarta-sans), sans-serif;
   --font-heading: var(--font-michroma), "saans", sans-serif;
   --font-serif: Georgia, serif;
 
@@ -106,14 +106,14 @@
 }
 
 html {
-  font-family: var(--font-elms-sans), "saans", sans-serif;
+  font-family: var(--font-plus-jakarta-sans), "saans", sans-serif;
   background-color: #EFEEEC;
 }
 
 body {
   background-color: #EFEEEC;
   color: var(--color-grey-900);
-  font-family: var(--font-elms-sans), "saans", sans-serif;
+  font-family: var(--font-plus-jakarta-sans), "saans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -136,7 +136,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "saans", var(--font-elms-sans), sans-serif;
+  font-family: "saans", var(--font-plus-jakarta-sans), sans-serif;
 }
 
 .tracking-tightish {

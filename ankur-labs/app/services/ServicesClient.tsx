@@ -259,7 +259,7 @@ export default function ServicesClient() {
                             <h3 className="text-lg sm:text-xl font-medium tracking-tight leading-snug text-grey-900">
                               {pillar.headline}
                             </h3>
-                            <p className="text-sm sm:text-[15px] leading-relaxed text-grey-600">
+                            <p className="text-sm sm:text-[15px] leading-relaxed text-grey-700">
                               {pillar.overview}
                             </p>
                             <div className="pt-2">
@@ -282,7 +282,7 @@ export default function ServicesClient() {
                               {pillar.deliverables.map((item, itemIdx) => (
                                 <li
                                   key={itemIdx}
-                                  className="py-2 text-[13px] leading-snug text-grey-800"
+                                  className="py-2 text-sm leading-relaxed text-grey-800"
                                 >
                                   {item}
                                 </li>
