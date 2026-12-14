@@ -11,6 +11,7 @@ import {
   Globe,
   Mail,
   MapPin,
+  Phone,
 } from "lucide-react";
 
 const startingStages = [
@@ -68,6 +69,44 @@ export default function ContactClient() {
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const CONTACT_EMAIL = "ankurlabs@gmail.com";
+  const CONTACT_PHONE = "+8801969791730";
+
+  const copyToClipboard = (text: string, setCopied: (v: boolean) => void) => {
+    const finish = () => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(finish).catch(() => {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        finish();
+      });
+      return;
+    }
+
+    if (typeof document !== "undefined") {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      finish();
+    }
+  };
 
   const toggleService = (service: string) => {
     setSelectedServices((prev) =>
@@ -77,13 +116,8 @@ export default function ContactClient() {
     );
   };
 
-  const handleCopyEmail = () => {
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText("hello@ankurlabs.com");
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2000);
-    }
-  };
+  const handleCopyEmail = () => copyToClipboard(CONTACT_EMAIL, setCopiedEmail);
+  const handleCopyPhone = () => copyToClipboard(CONTACT_PHONE, setCopiedPhone);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -439,10 +473,10 @@ export default function ContactClient() {
                         Email
                       </p>
                       <a
-                        href="mailto:hello@ankurlabs.com"
+                        href={`mailto:${CONTACT_EMAIL}`}
                         className="text-sm sm:text-base font-medium text-white hover:text-mint transition-colors truncate block"
                       >
-                        ankurlabs@gmail.com
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </div>
@@ -481,18 +515,42 @@ export default function ContactClient() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 pt-4">
-                  <span className="w-10 h-10 rounded-xl bg-white/10 text-mint flex items-center justify-center shrink-0">
-                    <Globe className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider text-white/50">
-                      Coverage
-                    </p>
-                    <p className="text-sm sm:text-base font-medium text-white">
-                      Remote Worldwide (Async &amp; Live Overlap)
-                    </p>
+                <div className="flex items-center justify-between gap-3 pt-4">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-10 h-10 rounded-xl bg-white/10 text-mint flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] uppercase tracking-wider text-white/50">
+                        Phone
+                      </p>
+                      <a
+                        href={`tel:${CONTACT_PHONE}`}
+                        className="text-sm sm:text-base font-medium text-white hover:text-mint transition-colors truncate block"
+                      >
+                        {CONTACT_PHONE}
+                      </a>
+                    </div>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={handleCopyPhone}
+                    aria-label="Copy phone number"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-mint hover:text-grey-900 text-xs font-medium text-white transition-colors cursor-pointer shrink-0"
+                  >
+                    {copiedPhone ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        Copy
+                      </>
+                    )}
+                  </button>
                 </div>
 
                 <div className="flex items-center gap-3 pt-4">
@@ -504,7 +562,7 @@ export default function ContactClient() {
                       Response Time
                     </p>
                     <p className="text-sm sm:text-base font-medium text-white">
-                      Under 24 hours (Mon – Sat, GMT+6)
+                      Under 24 hours
                     </p>
                   </div>
                 </div>
