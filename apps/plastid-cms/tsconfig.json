@@ -1,23 +1,18 @@
 {
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "baseUrl": ".",
     "esModuleInterop": true,
     "target": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
-      "@payload-config": [
-        "./src/payload.config.ts"
-      ],
-      "@/*": [
-        "./src/*"
-      ]
+      "@payload-config": ["./src/payload.config.ts"],
+      "@/*": ["./src/*"],
+      "@plastid/shared-types": ["../../packages/shared-types/src/index.ts"]
     },
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
@@ -32,15 +27,6 @@
       }
     ]
   },
-  "include": [
-    "*.ts",
-    "*.tsx",
-    "src/**/*",
-    ".next/types/**/*.ts"
-  ],
-  "exclude": [
-    "node_modules",
-    "dist",
-    ".next"
-  ]
+  "include": ["*.ts", "*.tsx", "src/**/*", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
+  "exclude": ["node_modules", "dist", ".next"]
 }

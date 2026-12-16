@@ -1,0 +1,38 @@
+{
+  "name": "personal-portfolio",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/personal-portfolio/src",
+  "projectType": "application",
+  "tags": ["scope:personal-portfolio", "type:app", "framework:next"],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next dev --port 3001",
+        "cwd": "apps/personal-portfolio"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/.next"],
+      "options": {
+        "command": "next build",
+        "cwd": "apps/personal-portfolio"
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next start --port 3001",
+        "cwd": "apps/personal-portfolio"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsc --noEmit",
+        "cwd": "apps/personal-portfolio"
+      }
+    }
+  }
+}

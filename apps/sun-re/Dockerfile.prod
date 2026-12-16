@@ -1,15 +1,16 @@
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
-COPY package*.json ./
-
+COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY . .
+COPY nx.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/sun-re ./apps/sun-re
 
-RUN npm run build
+RUN npx nx build sun-re
 
 EXPOSE 5174
 
-CMD ["npx", "vite", "preview", "--host", "--port", "5174"]
+CMD ["npx", "nx", "preview", "sun-re"]

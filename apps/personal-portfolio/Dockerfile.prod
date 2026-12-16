@@ -16,9 +16,11 @@ WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY package.json nx.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/personal-portfolio ./apps/personal-portfolio
 
-RUN npm run build
+RUN npx nx build personal-portfolio
 
 # ── Stage 3: Minimal production runtime ───────────────────────────────────────
 FROM node:22-alpine AS runner
@@ -33,12 +35,12 @@ ENV PORT=3001
 RUN addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder /app/apps/personal-portfolio/public ./apps/personal-portfolio/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/personal-portfolio/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/personal-portfolio/.next/static ./apps/personal-portfolio/.next/static
 
 USER nextjs
 
 EXPOSE 3001
 
-CMD ["node", "server.js"]
+CMD ["node", "apps/personal-portfolio/server.js"]

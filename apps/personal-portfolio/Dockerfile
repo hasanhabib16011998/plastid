@@ -1,15 +1,14 @@
-FROM node:20-alpine AS build
+FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
-
+COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY . .
+COPY nx.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/personal-portfolio ./apps/personal-portfolio
 
-RUN npm run build
+EXPOSE 3001
 
-EXPOSE 5174
-
-CMD ["npx", "vite", "preview", "--host", "--port", "5174"]
+CMD ["npx", "nx", "dev", "personal-portfolio"]

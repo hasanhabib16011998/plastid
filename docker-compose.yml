@@ -60,14 +60,14 @@ services:
   plastid-cms:
     container_name: plastid-cms
     build:
-      context: ./plastid-cms
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: apps/plastid-cms/Dockerfile
     ports:
       - "4000:4000"
     volumes:
-      - ./plastid-cms:/app
-      - /app/node_modules
-      - /app/.next
+      - ./apps/plastid-cms:/app/apps/plastid-cms
+      - ./packages:/app/packages
+      - /app/apps/plastid-cms/.next
     environment:
       - DATABASE_URI=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       - PAYLOAD_SECRET=${PAYLOAD_SECRET}

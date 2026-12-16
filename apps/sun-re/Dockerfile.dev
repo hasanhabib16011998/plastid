@@ -1,13 +1,14 @@
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json package-lock.json ./
+RUN npm ci
 
-RUN npm install
-
-COPY . .
+COPY nx.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/sun-re ./apps/sun-re
 
 EXPOSE 5174
 
-CMD ["npm", "run", "dev"]
+CMD ["npx", "nx", "dev", "sun-re"]
