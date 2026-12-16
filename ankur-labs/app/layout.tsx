@@ -19,7 +19,7 @@ const michroma = Michroma({
 export const metadata: Metadata = {
   title: "Ankur Labs | Your Trusted Partner In Growing Your Business",
   description:
-    "Rise at Seven is a search-first content marketing agency with offices in London, Sheffield, Manchester & New York that specialises in SEO, Digital PR,…",
+    "Ankur Labs is an AI-first systems engineering & growth studio building Next.js headless platforms, AI-SEO engines, production app rescues, and managed DevOps.",
   icons: {
     icon: [
       { url: "/icons/favicon.svg", type: "image/svg+xml" },
