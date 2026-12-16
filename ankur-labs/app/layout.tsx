@@ -20,6 +20,23 @@ export const metadata: Metadata = {
   title: "Ankur Labs | Your Trusted Partner In Growing Your Business",
   description:
     "Rise at Seven is a search-first content marketing agency with offices in London, Sheffield, Manchester & New York that specialises in SEO, Digital PR,…",
+  icons: {
+    icon: [
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon.ico", sizes: "any" },
+    ],
+    shortcut: "/icons/favicon.ico",
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
+  manifest: "/icons/site.webmanifest",
 };
 
 export default function RootLayout({
