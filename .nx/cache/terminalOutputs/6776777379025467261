@@ -1,0 +1,10 @@
+> vite build
+
+[36mvite v8.4.4 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming (2) [2msrc/main.jsx[0m[2Ktransforming (36) [2m../../node_modules/cookie/dist/index.js[0m[2Ktransforming (595) [2m../../node_modules/lucide-react/dist/esm/icons/cloud-snow[2Ktransforming (596) [2m../../node_modules/lucide-react/dist/esm/icons/layout-gri[2Ktransforming (2229) [2m../../node_modules/lucide-react/dist/esm/icons/git-branc[2Ktransforming (2252) [2msrc/index.css[0m[2K[32m✓[0m 2252 modules transformed.
+[2Krendering chunks (1)...[2Kcomputing gzip size...
+[2K[2mdist/[0m[32mindex.html                 [0m[1;2m  1.41 kB[0m[2m │ gzip:   0.64 kB[0m
+[2mdist/[0m[2massets/[0m[35mindex-DOqmUyc0.css  [0m[1;2m 36.67 kB[0m[2m │ gzip:   7.90 kB[0m
+[2mdist/[0m[2massets/[0m[36mindex-yHh1mJF8.js   [0m[1;2m471.57 kB[0m[2m │ gzip: 149.95 kB[0m
+
+[2K[1G[2K[1G[2K[1G[2K[1G[32m✓ built in 944ms[39m

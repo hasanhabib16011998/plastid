@@ -1,0 +1,1022 @@
+{
+  "apps/plastid-cms": {
+    "root": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.cache": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.1": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.cache": [
+      "nx.json#targetDefaults.start",
+      "nx/target-defaults"
+    ],
+    "targets.start.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/plastid-cms/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:plastid-cms": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:app": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.framework:next": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.cms:payload": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs.0": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-types": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-types.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-types.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-types.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-types.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-importmap": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-importmap.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-importmap.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-importmap.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.generate-importmap.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate-create": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate-create.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate-create.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate-create.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.migrate-create.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed-services": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed-services.executor": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed-services.options.command": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed-services.options.cwd": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.seed-services.options": [
+      "apps/plastid-cms/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "apps/sun-re": {
+    "root": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.cache": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev.executor": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.command": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.1": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.executor": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.command": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.preview": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.preview.cache": [
+      "nx.json#targetDefaults.preview",
+      "nx/target-defaults"
+    ],
+    "targets.preview.executor": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.preview.options.command": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.preview.options": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.inputs.0": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs.1": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.executor": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.command": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "tags.npm:private": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.targetGroups": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.packageName": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "metadata.js.isInPackageManagerWorkspaces": [
+      "apps/sun-re/package.json",
+      "nx/core/package-json"
+    ],
+    "$schema": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:sun-re": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:app": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.framework:vite": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.cwd": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs.0": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.cwd": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.preview.options.cwd": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.cwd": [
+      "apps/sun-re/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "apps/ankur-labs": {
+    "root": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.cache": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev.executor": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.command": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.1": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.executor": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.command": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.cache": [
+      "nx.json#targetDefaults.start",
+      "nx/target-defaults"
+    ],
+    "targets.start.executor": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.command": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.inputs.0": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs.1": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.executor": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.command": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:ankur-labs": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:app": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.framework:next": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.cwd": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs.0": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.cwd": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.cwd": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.cwd": [
+      "apps/ankur-labs/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "apps/personal-portfolio": {
+    "root": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.cache": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev.executor": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.command": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.1": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.executor": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.command": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.cache": [
+      "nx.json#targetDefaults.start",
+      "nx/target-defaults"
+    ],
+    "targets.start.executor": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.command": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.inputs.0": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs.1": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.inputs": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.cache": [
+      "nx.json#targetDefaults.lint",
+      "nx/target-defaults"
+    ],
+    "targets.lint.executor": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.command": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:personal-portfolio": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:app": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.framework:next": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.cwd": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs.0": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.cwd": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.cwd": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.lint.options.cwd": [
+      "apps/personal-portfolio/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "apps/pia-react": {
+    "root": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.cache": [
+      "nx.json#targetDefaults.dev",
+      "nx/target-defaults"
+    ],
+    "targets.dev.executor": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.command": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.dependsOn.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.dependsOn": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.0": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs.1": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.inputs": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.cache": [
+      "nx.json#targetDefaults.build",
+      "nx/target-defaults"
+    ],
+    "targets.build.executor": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.command": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.cache": [
+      "nx.json#targetDefaults.start",
+      "nx/target-defaults"
+    ],
+    "targets.start.executor": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.command": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:pia-react": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:app": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.framework:next": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.dev.options.cwd": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs.0": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.outputs": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.build.options.cwd": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ],
+    "targets.start.options.cwd": [
+      "apps/pia-react/project.json",
+      "nx/core/project-json"
+    ]
+  },
+  "packages/shared-types": {
+    "root": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "name": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "$schema": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "sourceRoot": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "projectType": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "tags": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.scope:shared": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "tags.type:types": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ],
+    "targets": [
+      "packages/shared-types/project.json",
+      "nx/core/project-json"
+    ]
+  }
+}

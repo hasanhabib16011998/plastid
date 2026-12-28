@@ -1,0 +1,62 @@
+> next build
+
+[1m[38;2;173;127;168m▲ Next.js 16.4.6[39m[22m (Turbopack)
+[32m[1m✓[22m[39m Running next.config.ts took 45ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  [1m✓[22m agentFeedback
+
+[37m[1m [22m[39m Creating an optimized production build ...
+Turbopack build encountered 2 warnings:
+[next]/internal/font/google/michroma_618b7532.module.css
+[1m[33mWarning[39m: Error while requesting resource[22m
+There was an issue establishing a connection while requesting [32mhttps://fonts.googleapis.com/css2?family=Michroma:wght@400&display=swap[39m
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/michroma_618b7532.module.css
+    [next]/internal/font/google/michroma_618b7532.js
+    ./apps/ankur-labs/app/layout.tsx
+
+
+[next]/internal/font/google/plus_jakarta_sans_f1fa6da1.module.css
+[1m[33mWarning[39m: Error while requesting resource[22m
+There was an issue establishing a connection while requesting [32mhttps://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap[39m
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/plus_jakarta_sans_f1fa6da1.module.css
+    [next]/internal/font/google/plus_jakarta_sans_f1fa6da1.js
+    ./apps/ankur-labs/app/layout.tsx
+
+
+
+> Build error occurred
+Error: Turbopack build failed with 2 errors:
+[next]/internal/font/google/michroma_618b7532.module.css
+[1m[31mError[39m: [32mnext/font:[39m error:[22m
+Failed to fetch [32mMichroma[39m from Google Fonts.
+If you are offline or behind a proxy, self-host the font with [32mnext/font/local[39m, or set [32mHTTP_PROXY[39m/[32mHTTPS_PROXY[39m so Next.js can reach [32mfonts.googleapis.com[39m.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/michroma_618b7532.module.css
+    [next]/internal/font/google/michroma_618b7532.js
+    ./apps/ankur-labs/app/layout.tsx
+
+
+[next]/internal/font/google/plus_jakarta_sans_f1fa6da1.module.css
+[1m[31mError[39m: [32mnext/font:[39m error:[22m
+Failed to fetch [32mPlus Jakarta Sans[39m from Google Fonts.
+If you are offline or behind a proxy, self-host the font with [32mnext/font/local[39m, or set [32mHTTP_PROXY[39m/[32mHTTPS_PROXY[39m so Next.js can reach [32mfonts.googleapis.com[39m.
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/plus_jakarta_sans_f1fa6da1.module.css
+    [next]/internal/font/google/plus_jakarta_sans_f1fa6da1.js
+    ./apps/ankur-labs/app/layout.tsx
+
+
+    at [3mignore-listed frames[23m
+Warning: command "next build" exited with non-zero status code

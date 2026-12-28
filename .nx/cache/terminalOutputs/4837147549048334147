@@ -1,0 +1,26 @@
+> next build
+
+[1m[38;2;173;127;168m▲ Next.js 16.4.6[39m[22m (Turbopack)
+- Environments: .env
+[32m[1m✓[22m[39m Running next.config.mjs took 35ms
+- Experiments (use with caution):
+  [1m⨯[22m turbopackServerFastRefresh
+
+[37m[1m [22m[39m Creating an optimized production build ...
+[32m[1m✓[22m[39m Compiled successfully in 22.7s
+[37m[1m [22m[39m Running TypeScript ...
+[37m[1m [22m[39m Finished TypeScript in 6.3s ...
+[37m[1m [22m[39m Collecting page data using 5 workers ...
+[37m[1m [22m[39m Generating static pages using 5 workers (0/2) ...
+[32m[1m✓[22m[39m Generating static pages using 5 workers (2/2) in 500ms
+[37m[1m [22m[39m Finalizing page optimization ...
+
+[4mRoute (app)[24m
+┌ ○ /_not-found
+├ ƒ /admin/[[...segments]]
+└ ƒ /api/[...slug]
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

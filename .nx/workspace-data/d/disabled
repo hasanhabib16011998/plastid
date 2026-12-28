@@ -1,0 +1,26 @@
+Unable to connect to the daemon process.
+
+Messages from the log:
+[1m[33mTime taken for 'plugin worker 142554 ready' 99.055169ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142554 waiting for load message' 14.643575999999996ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142554 importing plugin' 11.943256000000005ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142554 handling load message' 0.600986000000006ms[39m[22m
+[plugin-worker] "/home/hasan/Documents/Plastid/plastid/node_modules/nx/dist/src/plugins/package-json" (pid: 142548) loaded successfully
+[NX v24.1.1 Daemon Server] - 2026-12-16T10:25:36.948Z - Time taken for 'Load Nx Plugin: /home/hasan/Documents/Plastid/plastid/node_modules/nx/dist/src/plugins/package-json' 234.411026ms
+[NX v24.1.1 Daemon Server] - 2026-12-16T10:25:36.948Z - Time taken for 'load-plugin-worker:/home/hasan/Documents/Plastid/plastid/node_modules/nx/dist/src/plugins/package-json' 69.17215599999997ms
+[1m[33mTime taken for 'plugin worker 142548 ready' 144.30301ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142548 waiting for load message' 68.38757100000001ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142548 importing plugin' 63.45435500000001ms[39m[22m
+[1m[33mTime taken for 'plugin worker 142548 handling load message' 0.5550580000000025ms[39m[22m
+[NX v24.1.1 Daemon Server] - 2026-12-16T10:25:36.988Z - Waiting for the in-progress project graph recomputation.
+
+
+
+More information: /home/hasan/Documents/Plastid/plastid/.nx/workspace-data/d/daemon.log
+[NX v24.1.1 Daemon Client] - 2026-12-16T10:25:36.990Z - [Client] Waiting for server (max: 6000 attempts, 10ms interval)
+[NX v24.1.1 Daemon Server] - 2026-12-16T10:25:36.992Z - Server stopped because: "this process is no longer the current daemon (native)"
+[NX v24.1.1 Daemon Client] - 2026-12-16T10:25:36.993Z - [Messenger] Socket error: read ECONNRESET
+
+
+
+More information: /home/hasan/Documents/Plastid/plastid/.nx/workspace-data/d/daemon.log

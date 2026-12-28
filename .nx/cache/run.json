@@ -1,0 +1,65 @@
+{
+  "run": {
+    "command": "nx run-many -t build",
+    "startTime": "2026-12-16T10:29:08.444Z",
+    "endTime": "2026-12-16T10:29:41.622Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "ankur-labs:build",
+      "target": "build",
+      "projectName": "ankur-labs",
+      "hash": "18323817043783152046",
+      "startTime": "2026-12-16T10:29:08.466Z",
+      "endTime": "2026-12-16T10:29:20.516Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 1
+    },
+    {
+      "taskId": "personal-portfolio:build",
+      "target": "build",
+      "projectName": "personal-portfolio",
+      "hash": "9141049282444021922",
+      "startTime": "2026-12-16T10:29:08.465Z",
+      "endTime": "2026-12-16T10:29:25.993Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 1
+    },
+    {
+      "taskId": "sun-re:build",
+      "target": "build",
+      "projectName": "sun-re",
+      "hash": "6776777379025467261",
+      "startTime": "2026-12-16T10:29:26.007Z",
+      "endTime": "2026-12-16T10:29:27.943Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    },
+    {
+      "taskId": "pia-react:build",
+      "target": "build",
+      "projectName": "pia-react",
+      "hash": "12484779468215100407",
+      "startTime": "2026-12-16T10:29:20.569Z",
+      "endTime": "2026-12-16T10:29:30.460Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 1
+    },
+    {
+      "taskId": "plastid-cms:build",
+      "target": "build",
+      "projectName": "plastid-cms",
+      "hash": "4837147549048334147",
+      "startTime": "2026-12-16T10:29:08.466Z",
+      "endTime": "2026-12-16T10:29:41.251Z",
+      "params": "",
+      "cacheStatus": "cache-miss",
+      "status": 0
+    }
+  ]
+}
