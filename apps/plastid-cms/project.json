@@ -1,0 +1,73 @@
+{
+  "name": "plastid-cms",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/plastid-cms/src",
+  "projectType": "application",
+  "tags": ["scope:plastid-cms", "type:app", "framework:next", "cms:payload"],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next dev -p 4000",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/.next"],
+      "options": {
+        "command": "next build",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next start -p 4000",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "generate-types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "payload generate:types",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "generate-importmap": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "payload generate:importmap",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "migrate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "payload migrate",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "migrate-create": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "payload migrate:create",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "seed": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx src/seed.ts",
+        "cwd": "apps/plastid-cms"
+      }
+    },
+    "seed-services": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx src/seed-services.ts",
+        "cwd": "apps/plastid-cms"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+FROM node:22-alpine AS builder
+
+RUN apk add --no-cache libc6-compat
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci
+
+COPY nx.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/pia-react ./apps/pia-react
+
+# NEXT_PUBLIC_* vars must be available at BUILD TIME so Next.js can embed them
+# into the client-side bundle. Pass with: --build-arg NEXT_PUBLIC_PAYLOAD_URL=...
+ARG NEXT_PUBLIC_PAYLOAD_URL
+ENV NEXT_PUBLIC_PAYLOAD_URL=$NEXT_PUBLIC_PAYLOAD_URL
+
+RUN npx nx build pia-react
+
+FROM node:22-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV HOSTNAME="0.0.0.0"
+ENV PORT=3000
+
+COPY --from=builder /app/apps/pia-react/.next/standalone ./
+COPY --from=builder /app/apps/pia-react/.next/static ./apps/pia-react/.next/static
+COPY --from=builder /app/apps/pia-react/public ./apps/pia-react/public
+
+EXPOSE 3000
+
+CMD ["node", "apps/pia-react/server.js"]

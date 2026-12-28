@@ -1,0 +1,38 @@
+{
+  "name": "ankur-labs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/ankur-labs/app",
+  "projectType": "application",
+  "tags": ["scope:ankur-labs", "type:app", "framework:next"],
+  "targets": {
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next dev --port 3002",
+        "cwd": "apps/ankur-labs"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/.next"],
+      "options": {
+        "command": "next build",
+        "cwd": "apps/ankur-labs"
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "next start --port 3002",
+        "cwd": "apps/ankur-labs"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint .",
+        "cwd": "apps/ankur-labs"
+      }
+    }
+  }
+}
