@@ -3,34 +3,34 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "apps/sun-re/src",
   "projectType": "application",
-  "tags": ["scope:sun-re", "type:app", "framework:vite"],
+  "tags": ["scope:sun-re", "type:app", "framework:next"],
   "targets": {
     "dev": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "vite --host --port 5174",
+        "command": "next dev -p 5174",
         "cwd": "apps/sun-re"
       }
     },
     "build": {
       "executor": "nx:run-commands",
-      "outputs": ["{projectRoot}/dist"],
+      "outputs": ["{projectRoot}/.next"],
       "options": {
-        "command": "vite build",
+        "command": "next build",
         "cwd": "apps/sun-re"
       }
     },
-    "preview": {
+    "start": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "vite preview --host --port 5174",
+        "command": "next start -p 5174",
         "cwd": "apps/sun-re"
       }
     },
     "lint": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "oxlint",
+        "command": "tsc --noEmit",
         "cwd": "apps/sun-re"
       }
     }
