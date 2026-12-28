@@ -6,7 +6,7 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci
 
 # ── Stage 2: Development ──────────────────────────────────────────────────────
 FROM deps AS dev
@@ -19,7 +19,7 @@ COPY apps/plastid-cms ./apps/plastid-cms
 
 EXPOSE 4000
 
-CMD ["sh", "-c", "npx nx run plastid-cms:migrate && npx nx dev plastid-cms"]
+CMD ["npx", "nx", "dev", "plastid-cms"]
 
 # ── Stage 3: Build standalone production bundle ───────────────────────────────
 FROM deps AS builder

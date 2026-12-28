@@ -41,9 +41,10 @@ docker exec "$PG_CONTAINER" pg_dump -U "$PG_USER" -d "$PG_DB" --clean --if-exist
 echo "[2/4] Exporting media files from MinIO bucket '${MEDIA_BUCKET}'..."
 docker run --rm \
   --network "$NETWORK" \
+  -e MC_CONFIG_DIR=/tmp/.mc \
   -v "${MEDIA_EXPORT_DIR}:/export" \
   --entrypoint /bin/sh \
-  quay.io/minio/mc:latest -c "
+  bitnamilegacy/minio-client:latest -c "
     mc alias set myminio http://minio:9000 '$MINIO_USER' '$MINIO_PASS' >/dev/null &&
     mc cp --recursive myminio/$MEDIA_BUCKET/ /export/
   "
@@ -52,10 +53,11 @@ tar -czf "$MEDIA_TMP_PATH" -C "$MEDIA_EXPORT_DIR" .
 echo "[3/4] Uploading backups to MinIO bucket '${BACKUP_BUCKET}'..."
 docker run --rm \
   --network "$NETWORK" \
+  -e MC_CONFIG_DIR=/tmp/.mc \
   -v "${DB_TMP_PATH}:/tmp/${DB_BACKUP_FILE}:ro" \
   -v "${MEDIA_TMP_PATH}:/tmp/${MEDIA_BACKUP_FILE}:ro" \
   --entrypoint /bin/sh \
-  quay.io/minio/mc:latest -c "
+  bitnamilegacy/minio-client:latest -c "
     mc alias set myminio http://minio:9000 '$MINIO_USER' '$MINIO_PASS' >/dev/null &&
     mc mb --ignore-existing myminio/$BACKUP_BUCKET &&
     mc cp /tmp/$DB_BACKUP_FILE myminio/$BACKUP_BUCKET/$DB_BACKUP_FILE &&
