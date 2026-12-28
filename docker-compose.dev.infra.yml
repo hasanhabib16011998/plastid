@@ -11,12 +11,14 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432" # host 5433 → container 5432 (avoids conflict with local PG)
+      - "5432:5432"
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - plastid-dev
 
   # ── MinIO (S3-compatible object storage) ────────────────────────────────────
   minio:
@@ -37,6 +39,8 @@ services:
       interval: 30s
       timeout: 20s
       retries: 3
+    networks:
+      - plastid-dev
 
   # ── MinIO bucket setup (runs once, then exits) ──────────────────────────────
   minio-setup:
@@ -55,38 +59,16 @@ services:
         echo 'Bucket ${S3_BUCKET} ready.';
         exit 0;
       "
-
-  # ── Payload CMS ─────────────────────────────────────────────────────────────
-  plastid-cms:
-    container_name: plastid-cms
-    build:
-      context: .
-      dockerfile: apps/plastid-cms/Dockerfile
-    ports:
-      - "4000:4000"
-    volumes:
-      - ./apps/plastid-cms:/app/apps/plastid-cms
-      - ./packages:/app/packages
-      - /app/apps/plastid-cms/.next
-    environment:
-      - DATABASE_URI=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      - PAYLOAD_SECRET=${PAYLOAD_SECRET}
-      - PAYLOAD_PUBLIC_SERVER_URL=http://localhost:4000
-      - S3_ENDPOINT=http://minio:9000
-      - S3_BUCKET=${S3_BUCKET}
-      - S3_REGION=us-east-1
-      - S3_ACCESS_KEY=${MINIO_ROOT_USER}
-      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD}
-      - CHOKIDAR_USEPOLLING=true
-    depends_on:
-      postgres:
-        condition: service_healthy
-      minio-setup:
-        condition: service_completed_successfully
-    restart: unless-stopped
+    networks:
+      - plastid-dev
 
 volumes:
   postgres_data:
     driver: local
   minio_data:
     driver: local
+
+networks:
+  plastid-dev:
+    name: plastid-dev-net
+    driver: bridge

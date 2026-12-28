@@ -1,0 +1,88 @@
+services:
+  # ── Payload CMS (Prod) ──────────────────────────────────────────────────────
+  plastid-cms:
+    image: ${DOCKERHUB_USERNAME}/plastid-cms:${IMAGE_TAG:-latest}
+    container_name: plastid-cms-prod
+    build:
+      context: .
+      dockerfile: apps/plastid-cms/Dockerfile
+      target: prod
+    expose:
+      - "4000"
+    ports:
+      - "4000:4000"
+    environment:
+      - HOSTNAME=0.0.0.0
+      - PORT=4000
+      - DATABASE_URI=postgres://${POSTGRES_USER:-payload}:${POSTGRES_PASSWORD:-changeme_secure_password}@postgres:5432/${POSTGRES_DB:-plastid_cms}
+      - PAYLOAD_SECRET=${PAYLOAD_SECRET:-change-me-in-production}
+      - PAYLOAD_PUBLIC_SERVER_URL=${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.plastid-group.cloud}
+      - S3_ENDPOINT=http://minio:9000
+      - S3_BUCKET=${S3_BUCKET:-plastid-media}
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER:-minioadmin}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD:-minioadmin_secure_password}
+    networks:
+      - plastid-prod
+    restart: always
+
+  # ── PIA React Frontend (Prod) ───────────────────────────────────────────────
+  pia-react:
+    image: ${DOCKERHUB_USERNAME}/pia-react:${IMAGE_TAG:-latest}
+    container_name: pia-react-prod
+    build:
+      context: .
+      dockerfile: apps/pia-react/Dockerfile
+      target: prod
+      args:
+        NEXT_PUBLIC_PAYLOAD_URL: ${PAYLOAD_PUBLIC_SERVER_URL:-https://cms.plastid-group.cloud}
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      # Internal Docker hostname — used by the server-side CMS proxy route
+      # so the Next.js container reaches Payload without going through the internet
+      - PAYLOAD_INTERNAL_URL=http://plastid-cms:4000
+    networks:
+      - plastid-prod
+    restart: always
+
+  # ── Sun Real Estate Frontend (Prod) ─────────────────────────────────────────
+  sun-re:
+    image: ${DOCKERHUB_USERNAME}/sun-re:${IMAGE_TAG:-latest}
+    container_name: sun-re-prod
+    build:
+      context: .
+      dockerfile: apps/sun-re/Dockerfile
+      target: prod
+    expose:
+      - "5174"
+    env_file:
+      - .env
+    networks:
+      - plastid-prod
+    restart: always
+
+  # ── Personal Portfolio (Prod) ───────────────────────────────────────────────
+  my-portfolio:
+    image: ${DOCKERHUB_USERNAME}/my-portfolio:${IMAGE_TAG:-latest}
+    container_name: portfolio
+    build:
+      context: .
+      dockerfile: apps/personal-portfolio/Dockerfile
+      target: prod
+    expose:
+      - "3001"
+    env_file:
+      - .env
+    environment:
+      - PORT=3001
+    networks:
+      - plastid-prod
+    restart: always
+
+networks:
+  plastid-prod:
+    name: plastid-prod_default
+    external: true

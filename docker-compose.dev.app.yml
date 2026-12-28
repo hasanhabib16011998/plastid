@@ -1,0 +1,116 @@
+services:
+  # ── Payload CMS (Dev) ───────────────────────────────────────────────────────
+  plastid-cms:
+    container_name: plastid-cms-dev
+    build:
+      context: .
+      dockerfile: apps/plastid-cms/Dockerfile
+      target: dev
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./apps/plastid-cms:/app/apps/plastid-cms
+      - ./packages:/app/packages
+      - /app/apps/plastid-cms/.next
+    environment:
+      - DATABASE_URI=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - PAYLOAD_SECRET=${PAYLOAD_SECRET}
+      - PAYLOAD_PUBLIC_SERVER_URL=http://localhost:4000
+      - S3_ENDPOINT=http://minio:9000
+      - S3_BUCKET=${S3_BUCKET}
+      - S3_REGION=us-east-1
+      - S3_ACCESS_KEY=${MINIO_ROOT_USER}
+      - S3_SECRET_KEY=${MINIO_ROOT_PASSWORD}
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - plastid-dev
+    restart: unless-stopped
+
+  # ── PIA React Frontend (Dev) ────────────────────────────────────────────────
+  pia-react:
+    container_name: pia-react-dev
+    build:
+      context: .
+      dockerfile: apps/pia-react/Dockerfile
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./apps/pia-react:/app/apps/pia-react
+      - ./packages:/app/packages
+      - /app/apps/pia-react/.next
+    environment:
+      - PAYLOAD_INTERNAL_URL=http://plastid-cms:4000
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - plastid-dev
+    restart: unless-stopped
+
+  # ── Sun Real Estate Frontend (Dev) ──────────────────────────────────────────
+  sun-re:
+    container_name: sun-re-dev
+    build:
+      context: .
+      dockerfile: apps/sun-re/Dockerfile
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "5174:5174"
+    volumes:
+      - ./apps/sun-re:/app/apps/sun-re
+      - ./packages:/app/packages
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - plastid-dev
+    restart: unless-stopped
+
+  # ── Personal Portfolio (Dev) ────────────────────────────────────────────────
+  personal-portfolio:
+    container_name: personal-portfolio-dev
+    build:
+      context: .
+      dockerfile: apps/personal-portfolio/Dockerfile
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./apps/personal-portfolio:/app/apps/personal-portfolio
+      - ./packages:/app/packages
+      - /app/apps/personal-portfolio/.next
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - plastid-dev
+    restart: unless-stopped
+
+  # ── Ankur Labs (Dev) ────────────────────────────────────────────────────────
+  ankur-labs:
+    container_name: ankur-labs-dev
+    build:
+      context: .
+      dockerfile: apps/ankur-labs/Dockerfile
+      target: dev
+    env_file:
+      - .env
+    ports:
+      - "3002:3002"
+    volumes:
+      - ./apps/ankur-labs:/app/apps/ankur-labs
+      - ./packages:/app/packages
+      - /app/apps/ankur-labs/.next
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - plastid-dev
+    restart: unless-stopped
+
+networks:
+  plastid-dev:
+    name: plastid-dev-net
+    external: true
