@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import { Phone, Mail, MapPin } from 'lucide-react'
 
 const IconInstagram = () => (
@@ -69,7 +69,7 @@ export default function Footer() {
           {/* Brand & Contact Column */}
           <div className="lg:col-span-2 flex flex-col" style={{ gap: '2rem' }}>
             {/* Logo */}
-            <Link to="/" className="inline-block leading-none">
+            <Link href="/" className="inline-block leading-none">
               <span className="font-accent gold-text text-4xl font-bold tracking-widest block">SUN</span>
               <span className="text-[0.6rem] tracking-[0.6em] uppercase text-amber-100/40 block" style={{ marginTop: '0.4rem' }}>
                 Real Estate
@@ -130,7 +130,7 @@ export default function Footer() {
                 {col.links.map(l => (
                   <li key={l.label}>
                     <Link
-                      to={l.to}
+                      href={l.to}
                       className="text-xs md:text-sm text-neutral-300 font-light hover:text-[#e5a827] transition-colors"
                     >
                       {l.label}

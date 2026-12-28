@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
@@ -7,11 +9,11 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Hero() {
-  const sectionRef = useRef(null)
-  const bgRef = useRef(null)
-  const curtainRef = useRef(null)
-  const contentRef = useRef(null)
-  const scrollRef = useRef(null)
+  const sectionRef = useRef<HTMLElement>(null)
+  const bgRef = useRef<HTMLDivElement>(null)
+  const curtainRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -23,7 +25,7 @@ export default function Hero() {
         { scaleY: 0, duration: 1.3, ease: 'power4.inOut' }
       )
         // Content stagger
-        .fromTo(contentRef.current.children,
+        .fromTo(contentRef.current ? Array.from(contentRef.current.children) : [],
           { y: 60, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' },
           '-=0.5'
@@ -139,8 +141,8 @@ export default function Hero() {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 md:mt-10 w-full max-w-md sm:max-w-none" style={{ marginTop: '40px' }}>
-          <Link to="/projects" className="btn-solid w-full sm:w-auto">Explore Properties</Link>
-          <Link to="/about" className="btn-outline w-full sm:w-auto">Our Story</Link>
+          <Link href="/projects" className="btn-solid w-full sm:w-auto">Explore Properties</Link>
+          <Link href="/about" className="btn-outline w-full sm:w-auto">Our Story</Link>
         </div>
       </div>
 

@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight, CheckCircle } from 'lucide-react'
@@ -8,7 +10,7 @@ import SectionHeader from '../components/SectionHeader'
 gsap.registerPlugin(ScrollTrigger)
 
 function useReveal() {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!ref.current) return
     const els = ref.current.querySelectorAll('.reveal')
@@ -52,14 +54,16 @@ const awards = [
 
 export default function AboutPage() {
   useEffect(() => { window.scrollTo(0, 0) }, [])
-  const heroRef    = useRef(null)
+  const heroRef    = useRef<HTMLDivElement>(null)
   const timelineRef = useReveal()
   const valuesRef  = useReveal()
   const awardsRef  = useReveal()
 
   useEffect(() => {
+    const els = heroRef.current?.querySelectorAll('.h-reveal')
+    if (!els?.length) return
     const ctx = gsap.context(() => {
-      gsap.fromTo(heroRef.current?.querySelectorAll('.h-reveal'),
+      gsap.fromTo(els,
         { y: 50, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.1 }
       )
@@ -91,8 +95,8 @@ export default function AboutPage() {
             extraordinary addresses.
           </p>
           <div className="flex flex-wrap gap-4 h-reveal">
-            <Link to="/projects" className="btn-solid">Our Projects</Link>
-            <Link to="/contact"  className="btn-outline">Get in Touch</Link>
+            <Link href="/projects" className="btn-solid">Our Projects</Link>
+            <Link href="/contact"  className="btn-outline">Get in Touch</Link>
           </div>
         </div>
       </div>
@@ -199,8 +203,8 @@ export default function AboutPage() {
           <div className="text-center max-w-3xl mx-auto">
             <SectionHeader center label="Work With Us" title='Start Your <span class="italic gold-text">Journey</span> Today' />
             <div className="flex flex-col sm:flex-row gap-5 justify-center mt-6">
-              <Link to="/projects" className="btn-solid">View Projects</Link>
-              <Link to="/contact"  className="btn-outline">Contact Us</Link>
+              <Link href="/projects" className="btn-solid">View Projects</Link>
+              <Link href="/contact"  className="btn-outline">Contact Us</Link>
             </div>
           </div>
         </div>

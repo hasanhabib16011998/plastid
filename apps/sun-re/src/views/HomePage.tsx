@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
@@ -13,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 /* ─── useReveal hook ─── */
 function useReveal(selector = '.reveal') {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!ref.current) return
     const els = ref.current.querySelectorAll(selector)
@@ -37,7 +39,7 @@ function useReveal(selector = '.reveal') {
 ═══════════════════════════════════════════════════ */
 function HomeAbout() {
   const ref = useReveal()
-  const imgRef = useRef(null)
+  const imgRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -96,7 +98,7 @@ function HomeAbout() {
                 </div>
               ))}
             </div>
-            <Link to="/about" className="reveal btn-outline" style={{ marginTop: '20px' }}>Discover Our Heritage</Link>
+            <Link href="/about" className="reveal btn-outline" style={{ marginTop: '20px' }}>Discover Our Heritage</Link>
           </div>
         </div>
       </div>
@@ -107,13 +109,26 @@ function HomeAbout() {
 /* ═══════════════════════════════════════════════════
    FEATURED PROJECTS
 ═══════════════════════════════════════════════════ */
-const projects = [
+type ProjectStatus = 'Ongoing' | 'Ready' | 'Upcoming'
+
+const projects: Array<{
+  id: number
+  name: string
+  type: string
+  location: string
+  beds: string
+  area: string
+  price: string
+  status: ProjectStatus
+  img: string
+  tag: string
+}> = [
   { id: 1, name: 'Sun Aura Towers', type: 'Residential', location: 'Gulshan-1, Dhaka', beds: '3–5 Bed', area: '2,400–6,800 sqft', price: 'BDT 4.5 Cr+', status: 'Ongoing', img: '/images/property_exterior.jpg', tag: 'Flagship' },
   { id: 2, name: 'Sun Penthouse Collection', type: 'Luxury Penthouse', location: 'Banani, Dhaka', beds: '4–6 Bed', area: '5,000–12,000 sqft', price: 'BDT 8 Cr+', status: 'Ready', img: '/images/property_interior.jpg', tag: 'Exclusive' },
   { id: 3, name: 'Sun Infinity Tower', type: 'Commercial', location: 'Motijheel, Dhaka', beds: 'Office', area: '1,200–8,000 sqft', price: 'BDT 2.2 Cr+', status: 'Upcoming', img: '/images/property_commercial.jpg', tag: 'Commercial' },
 ]
 
-const statusStyle = {
+const statusStyle: Record<ProjectStatus, { bg: string; color: string; border: string }> = {
   Ongoing: { bg: 'rgba(79,85,48,0.35)', color: '#a9b07e', border: 'rgba(79,85,48,0.6)' },
   Ready: { bg: 'rgba(200,137,26,0.15)', color: '#e5a827', border: 'rgba(200,137,26,0.4)' },
   Upcoming: { bg: 'rgba(255,255,255,0.05)', color: 'rgba(245,240,232,0.5)', border: 'rgba(255,255,255,0.12)' },
@@ -127,7 +142,7 @@ function FeaturedProjects() {
       <div className="container">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 md:mb-16">
           <SectionHeader label="Our Portfolio" title='Signature <span class="italic gold-text">Developments</span>' className="!mb-0" />
-          <Link to="/projects" className="btn-outline shrink-0 self-start sm:self-auto">
+          <Link href="/projects" className="btn-outline shrink-0 self-start sm:self-auto">
             View All <ArrowUpRight size={13} />
           </Link>
         </div>
@@ -187,7 +202,7 @@ function FeaturedProjects() {
                       <p className="text-[0.55rem] tracking-widest uppercase mb-0.5" style={{ color: 'rgba(245,240,232,0.3)' }}>Starting From</p>
                       <p className="font-display text-lg md:text-xl font-semibold gold-text">{p.price}</p>
                     </div>
-                    <Link to="/projects"
+                    <Link href="/projects"
                       className="w-10 h-10 flex items-center justify-center border transition-all duration-300"
                       style={{ borderColor: 'rgba(200,137,26,0.3)', color: 'var(--gold-mid)' }}
                       onMouseEnter={e => { e.currentTarget.style.background = 'var(--gold-mid)'; e.currentTarget.style.color = '#0f0f0d'; }}
@@ -223,7 +238,7 @@ function ServicesSnippet() {
       <div className="container">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12 md:mb-16">
           <SectionHeader label="What We Offer" title='Services Built on <span class="italic gold-text">Excellence</span>' className="!mb-0" />
-          <Link to="/services" className="btn-outline shrink-0 self-start sm:self-auto">
+          <Link href="/services" className="btn-outline shrink-0 self-start sm:self-auto">
             All Services <ArrowUpRight size={13} />
           </Link>
         </div>
@@ -237,7 +252,7 @@ function ServicesSnippet() {
                 <h3 className="font-display text-xl md:text-2xl mb-3" style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{title}</h3>
                 <p className="text-xs md:text-sm leading-8" style={{ color: 'rgba(245,240,232,0.45)', fontWeight: 300 }}>{desc}</p>
               </div>
-              <Link to="/services" className="flex items-center gap-2 text-xs mt-auto pt-2"
+              <Link href="/services" className="flex items-center gap-2 text-xs mt-auto pt-2"
                 style={{ color: 'var(--gold-mid)', letterSpacing: '0.12em' }}
                 onMouseEnter={e => e.currentTarget.style.color = 'var(--gold)'}
                 onMouseLeave={e => e.currentTarget.style.color = 'var(--gold-mid)'}
@@ -262,13 +277,20 @@ const stats = [
   { end: 98, suf: '%', label: 'Client Satisfaction' },
 ]
 
-function Counter({ end, suf, label, go }) {
+interface CounterProps {
+  end: number
+  suf: string
+  label: string
+  go: boolean
+}
+
+function Counter({ end, suf, label, go }: CounterProps) {
   const [v, setV] = useState(0)
   useEffect(() => {
     if (!go) return
     const start = performance.now()
     const dur = 1800
-    const tick = (now) => {
+    const tick = (now: number) => {
       const p = Math.min((now - start) / dur, 1)
       setV(Math.floor((1 - Math.pow(1 - p, 3)) * end))
       if (p < 1) requestAnimationFrame(tick)
@@ -287,7 +309,7 @@ function Counter({ end, suf, label, go }) {
 }
 
 function StatsSection() {
-  const ref = useRef(null)
+  const ref = useRef<HTMLElement>(null)
   const [go, setGo] = useState(false)
 
   useEffect(() => {

@@ -1,4 +1,12 @@
-export default function SectionHeader({ label, title, subtitle, center = false, className = '' }) {
+interface SectionHeaderProps {
+  label: string
+  title: string
+  subtitle?: string
+  center?: boolean
+  className?: string
+}
+
+export default function SectionHeader({ label, title, subtitle, center = false, className = '' }: SectionHeaderProps) {
   return (
     <div className={`mb-12 md:mb-16 ${center ? 'text-center' : ''} ${className}`}>
       <div className={`flex items-center gap-3.5 mb-4 ${center ? 'justify-center' : ''}`}>

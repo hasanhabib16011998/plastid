@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+'use client'
+
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react'
@@ -27,8 +28,8 @@ export default function ContactPage() {
   const [form, setForm]       = useState({ name:'', email:'', phone:'', interest:'', message:'' })
   const [sent, setSent]       = useState(false)
 
-  const formRef  = useRef(null)
-  const infoRef  = useRef(null)
+  const formRef  = useRef<HTMLDivElement>(null)
+  const infoRef  = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -44,7 +45,7 @@ export default function ContactPage() {
     return () => ctx.revert()
   }, [])
 
-  const handleSubmit = e => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setSent(true)
     setForm({ name:'', email:'', phone:'', interest:'', message:'' })

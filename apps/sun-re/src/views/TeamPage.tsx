@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowUpRight } from 'lucide-react'
@@ -8,7 +10,7 @@ import SectionHeader from '../components/SectionHeader'
 gsap.registerPlugin(ScrollTrigger)
 
 function useReveal(sel = '.reveal') {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!ref.current) return
     const els = ref.current.querySelectorAll(sel)
@@ -239,10 +241,10 @@ export default function TeamPage() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-5 md:justify-end">
-              <Link to="/contact" className="btn-solid flex items-center gap-2">
+              <Link href="/contact" className="btn-solid flex items-center gap-2">
                 Apply Now <ArrowUpRight size={14} />
               </Link>
-              <Link to="/about" className="btn-outline">Learn About Us</Link>
+              <Link href="/about" className="btn-outline">Learn About Us</Link>
             </div>
           </div>
         </div>

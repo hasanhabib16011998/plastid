@@ -21,29 +21,40 @@ EXPOSE 5174
 
 CMD ["npx", "nx", "dev", "sun-re"]
 
-# ── Stage 3: Build Vite production bundle ─────────────────────────────────────
+# ── Stage 3: Build standalone production bundle ───────────────────────────────
 FROM deps AS builder
 
 WORKDIR /app
+
+ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY nx.json tsconfig.base.json ./
 COPY packages ./packages
 COPY apps/sun-re ./apps/sun-re
 
+RUN mkdir -p apps/sun-re/public
+
 RUN npx nx build sun-re
 
-# ── Stage 4: Production preview runtime ───────────────────────────────────────
+# ── Stage 4: Minimal production runtime ───────────────────────────────────────
 FROM node:22-alpine AS prod
 
 WORKDIR /app
 
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV HOSTNAME="0.0.0.0"
+ENV PORT=5174
 
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=builder /app/package.json /app/nx.json /app/tsconfig.base.json ./
-COPY --from=builder /app/apps/sun-re/dist ./apps/sun-re/dist
-COPY --from=builder /app/apps/sun-re/project.json /app/apps/sun-re/vite.config.js ./apps/sun-re/
+RUN addgroup --system --gid 1001 nodejs \
+  && adduser --system --uid 1001 nextjs
+
+COPY --from=builder --chown=nextjs:nodejs /app/apps/sun-re/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/apps/sun-re/.next/static ./apps/sun-re/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/apps/sun-re/public ./apps/sun-re/public
+
+USER nextjs
 
 EXPOSE 5174
 
-CMD ["npx", "nx", "preview", "sun-re"]
+CMD ["node", "apps/sun-re/server.js"]

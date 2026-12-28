@@ -62,6 +62,7 @@ services:
     volumes:
       - ./apps/sun-re:/app/apps/sun-re
       - ./packages:/app/packages
+      - /app/apps/sun-re/.next
     environment:
       - CHOKIDAR_USEPOLLING=true
     networks:

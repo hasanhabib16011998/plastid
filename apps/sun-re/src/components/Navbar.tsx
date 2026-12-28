@@ -1,22 +1,25 @@
+'use client'
+
 import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
 import gsap from 'gsap'
 
 const links = [
-  { to: '/',         label: 'Home'     },
-  { to: '/about',    label: 'About'    },
-  { to: '/projects', label: 'Projects' },
-  { to: '/services', label: 'Services' },
-  { to: '/team',     label: 'Team'     },
-  { to: '/contact',  label: 'Contact'  },
+  { href: '/',         label: 'Home'     },
+  { href: '/about',    label: 'About'    },
+  { href: '/projects', label: 'Projects' },
+  { href: '/services', label: 'Services' },
+  { href: '/team',     label: 'Team'     },
+  { href: '/contact',  label: 'Contact'  },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled]   = useState(false)
   const [menuOpen, setMenuOpen]   = useState(false)
-  const navRef  = useRef(null)
-  const location = useLocation()
+  const navRef  = useRef<HTMLElement>(null)
+  const pathname = usePathname()
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 50)
@@ -29,7 +32,7 @@ export default function Navbar() {
   }, [])
 
   // close menu on route change
-  useEffect(() => { setMenuOpen(false) }, [location.pathname])
+  useEffect(() => { setMenuOpen(false) }, [pathname])
 
   return (
     <>
@@ -47,7 +50,7 @@ export default function Navbar() {
           <div className="container">
             <div className="flex items-center justify-between h-16 md:h-20">
               {/* Logo */}
-              <Link to="/" className="flex flex-col leading-none shrink-0">
+              <Link href="/" className="flex flex-col leading-none shrink-0">
                 <span className="font-accent gold-text text-xl md:text-2xl font-bold tracking-widest">SUN</span>
                 <span className="text-[0.5rem] tracking-[0.5em] uppercase" style={{ color: 'rgba(245,240,232,0.4)' }}>
                   Real Estate
@@ -58,9 +61,9 @@ export default function Navbar() {
               <div className="hidden lg:flex items-center gap-8 xl:gap-10">
                 {links.map(l => (
                   <Link
-                    key={l.to}
-                    to={l.to}
-                    className={`nav-link ${location.pathname === l.to ? 'active' : ''}`}
+                    key={l.href}
+                    href={l.href}
+                    className={`nav-link ${pathname === l.href ? 'active' : ''}`}
                   >
                     {l.label}
                   </Link>
@@ -69,7 +72,7 @@ export default function Navbar() {
 
               {/* CTA + burger */}
               <div className="flex items-center gap-3 md:gap-4">
-                <Link to="/contact" className="btn-solid hidden md:inline-flex text-[0.65rem] py-2.5 px-5">
+                <Link href="/contact" className="btn-solid hidden md:inline-flex text-[0.65rem] py-2.5 px-5">
                   Schedule Visit
                 </Link>
                 <button
@@ -97,7 +100,7 @@ export default function Navbar() {
       {/* Mobile drawer */}
       <div className={`mobile-menu lg:hidden ${menuOpen ? 'open' : ''}`}>
         <div className="flex items-center justify-between mb-10">
-          <Link to="/" className="flex flex-col leading-none">
+          <Link href="/" className="flex flex-col leading-none">
             <span className="font-accent gold-text text-2xl font-bold tracking-widest">SUN</span>
             <span className="text-[0.5rem] tracking-[0.5em] uppercase" style={{ color: 'rgba(245,240,232,0.35)' }}>
               Real Estate
@@ -115,8 +118,8 @@ export default function Navbar() {
         <nav className="flex flex-col gap-1 flex-1">
           {links.map((l, i) => (
             <Link
-              key={l.to}
-              to={l.to}
+              key={l.href}
+              href={l.href}
               className="flex items-center gap-4 py-3.5 border-b"
               style={{ borderColor: 'rgba(200,137,26,0.08)' }}
             >
@@ -125,9 +128,9 @@ export default function Navbar() {
               </span>
               <span
                 className={`font-display text-xl font-light transition-colors duration-200 ${
-                  location.pathname === l.to ? 'gold-text' : ''
+                  pathname === l.href ? 'gold-text' : ''
                 }`}
-                style={{ color: location.pathname === l.to ? undefined : 'rgba(245,240,232,0.75)' }}
+                style={{ color: pathname === l.href ? undefined : 'rgba(245,240,232,0.75)' }}
               >
                 {l.label}
               </span>
@@ -136,7 +139,7 @@ export default function Navbar() {
         </nav>
 
         <div className="mt-8 pt-6 border-t" style={{ borderColor: 'rgba(200,137,26,0.12)' }}>
-          <Link to="/contact" className="btn-solid w-full justify-center">
+          <Link href="/contact" className="btn-solid w-full justify-center">
             Schedule a Visit
           </Link>
           <p className="text-center text-[0.6rem] tracking-widest mt-6" style={{ color: 'rgba(245,240,232,0.25)' }}>

@@ -1,3 +1,5 @@
+'use client'
+
 import { useState, useRef } from 'react'
 import { Plus, ChevronDown, HelpCircle, MessageSquare } from 'lucide-react'
 import SectionHeader from './SectionHeader'
@@ -30,10 +32,23 @@ const defaultFaqs = [
   }
 ]
 
-export default function FaqSection({ items = defaultFaqs, title = 'Frequently Asked <span class="italic gold-text">Questions</span>', label = 'FAQ', className = '' }) {
-  const [openIndex, setOpenIndex] = useState(0) // Default open first for great UX
+interface FaqItem {
+  category?: string
+  q: string
+  a: string
+}
 
-  const toggleFaq = (index) => {
+interface FaqSectionProps {
+  items?: FaqItem[]
+  title?: string
+  label?: string
+  className?: string
+}
+
+export default function FaqSection({ items = defaultFaqs, title = 'Frequently Asked <span class="italic gold-text">Questions</span>', label = 'FAQ', className = '' }: FaqSectionProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0) // Default open first for great UX
+
+  const toggleFaq = (index: number) => {
     setOpenIndex(openIndex === index ? null : index)
   }
 

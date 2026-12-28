@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Home, Building2, Briefcase, TrendingUp, Shield,
@@ -9,7 +11,7 @@ import SectionHeader from '../components/SectionHeader'
 gsap.registerPlugin(ScrollTrigger)
 
 function useReveal(sel = '.reveal') {
-  const ref = useRef(null)
+  const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!ref.current) return
     const els = ref.current.querySelectorAll(sel)
@@ -164,7 +166,7 @@ export default function ServicesPage() {
                         ))}
                       </ul>
                     </div>
-                    <Link to="/contact" className="btn-outline self-start">
+                    <Link href="/contact" className="btn-outline self-start">
                       Enquire Now <ArrowUpRight size={13} />
                     </Link>
                   </div>
@@ -271,8 +273,8 @@ export default function ServicesPage() {
               subtitle="Schedule a free consultation with our property experts today."
             />
             <div className="flex flex-col sm:flex-row gap-5 justify-center mt-6">
-              <Link to="/contact" className="btn-solid">Book Consultation</Link>
-              <Link to="/projects" className="btn-outline">Browse Projects</Link>
+              <Link href="/contact" className="btn-solid">Book Consultation</Link>
+              <Link href="/projects" className="btn-outline">Browse Projects</Link>
             </div>
           </div>
         </div>
